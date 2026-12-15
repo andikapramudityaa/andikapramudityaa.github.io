@@ -1,0 +1,260 @@
+{
+  "defaultLang": "id",
+  "shared": {
+    "name": "Andika Pramuditya",
+    "resumeUrl": "assets/document/CV.pdf",
+    "email": "andikapramudityaa@gmail.com",
+    "portrait": {
+      "src": "assets/images/my-pic.png",
+      "alt": "Foto Andika Pramuditya"
+    },
+    "socials": [
+      { "id": "github", "label": "GitHub", "href": "https://github.com/andikapramudityaa" },
+      { "id": "linkedin", "label": "LinkedIn", "href": "https://www.linkedin.com/in/andika-pramuditya-3bb96b220/" }
+    ],
+    "projectAssets": {
+      "ARC-01": {
+        "year": "2026",
+        "href": "https://github.com/andikapramudityaa/RFR-Sugar-Price",
+        "image": {
+          "src": "assets/images/rfr-sugar-price.png"
+        }
+      },
+      "ARC-02": { "year": "2025" },
+      "ARC-03": { "year": "2024" },
+      "ARC-04": { "year": "2024" },
+      "ARC-05": {
+        "year": "2022",
+        "href": "https://github.com/andikapramudityaa/siwida"
+      }
+    }
+  },
+  "translations": {
+    "id": {
+      "meta": {
+        "title": "Portofolio Andika Pramuditya",
+        "description": "Portofolio Andika Pramuditya, Software Engineer, IT Support, dan System Administrator. Cakupan teknis, arsip proyek, CV, dan kontak langsung."
+      },
+      "ui": {
+        "skip": "Langsung ke konten",
+        "navAbout": "Tentang",
+        "navWork": "Karya",
+        "navProjects": "Proyek",
+        "navContact": "Kontak",
+        "langLabel": "Ganti bahasa ke Inggris",
+        "langCode": "ID",
+        "modeToLight": "Ganti ke light mode",
+        "modeToDark": "Ganti ke dark mode",
+        "contactBtn": "Kontak",
+        "repoLink": "Lihat repository",
+        "copyLabel": "Salin alamat email",
+        "copiedLabel": "Alamat email disalin",
+        "sendEmail": "Kirim email",
+        "directEmailLabel": "Email",
+        "resumeRowLabel": "Resume / CV",
+        "resumeFormat": "Curriculum vitae (PDF)",
+        "profilesLabel": "Profil",
+        "profilesValue": "GitHub & LinkedIn",
+        "locationLabel": "Lokasi & ketersediaan",
+        "footerLine": "Portofolio Software Engineering, IT Support, dan System Administration."
+      },
+      "profile": {
+        "headline": "Andika Pramuditya",
+        "intro": "Software Engineer, IT Support, dan System Administrator",
+        "resumeLabel": "Lihat CV",
+        "emailLabel": "Kirim email",
+        "location": "Kabupaten Bogor",
+        "availability": "Jabodetabek & Bandung",
+        "portraitAlt": "Foto Andika Pramuditya"
+      },
+      "sections": {
+        "workHeading": "Software Engineering, IT Support, dan IT Administration",
+        "workLead": "Pilih bidang untuk melihat fokus tanggung jawab operasional secara langsung.",
+        "archiveHeading": "Arsip sistem dan proyek",
+        "archiveLead": "Pilihan proyek full-stack, prediksi data, dan sistem operasional internal."
+      },
+      "disciplines": [
+        {
+          "id": "software",
+          "label": "Software Engineering",
+          "items": [
+            { "title": "Web Application", "detail": "Membangun UI dan API yang rapi, mudah di-maintain, dengan struktur data jelas dan loading cepat.", "domain": "Frontend & API" },
+            { "title": "Automation Script", "detail": "CLI tools dan scheduled job untuk mengurangi pekerjaan operasional yang berulang.", "domain": "Python & Bash" },
+            { "title": "Testing & Release", "detail": "Build terversi, automated check, dan alur deployment yang konsisten.", "domain": "Git & CI" },
+            { "title": "Documentation", "detail": "Catatan arsitektur dan panduan teknis agar sistem mudah dilanjutkan tim berikutnya.", "domain": "Tech Docs" }
+          ]
+        },
+        {
+          "id": "support",
+          "label": "IT Support",
+          "items": [
+            { "title": "Workstation Provisioning", "detail": "Standardisasi instalasi OS, konfigurasi security baseline, dan rollout software kerja.", "domain": "Endpoints" },
+            { "title": "Incident Triage", "detail": "Troubleshooting terstruktur hingga root-cause untuk kendala hardware, jaringan, dan akun.", "domain": "Tier 2 & 3" },
+            { "title": "Identity & Access", "detail": "Pengelolaan akun, hak akses least-privilege, serta penerapan MFA untuk keamanan login.", "domain": "SSO dan IAM" },
+            { "title": "Knowledge Base", "detail": "Panduan troubleshooting yang praktis untuk menekan tiket kendala berulang.", "domain": "Runbooks" }
+          ]
+        },
+        {
+          "id": "admin",
+          "label": "IT Administration",
+          "items": [
+            { "title": "Server Management", "detail": "Patch rutin, manajemen storage, dan monitoring uptime untuk server Linux maupun Windows.", "domain": "Linux & Windows" },
+            { "title": "Network Reliability", "detail": "Segmentasi VLAN, konfigurasi DNS, aturan firewall, dan pengelolaan akses VPN.", "domain": "TCP dan DNS" },
+            { "title": "Backup & Recovery", "detail": "Snapshot otomatis dan uji restore berkala untuk menjaga keamanan serta keutuhan data.", "domain": "Backups" },
+            { "title": "Asset Inventory", "detail": "Pencatatan hardware, lisensi, dan jadwal renewal dalam satu arsip yang terstruktur.", "domain": "Inventory" }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "ARC-01",
+          "title": "Sistem Prediksi Harga Gula Pasir",
+          "role": "Django & ML",
+          "summary": "Aplikasi web Django dan Random Forest untuk memprediksi harga gula lokal dan premium per provinsi, lengkap dengan dashboard admin untuk retrain dataset serta evaluasi RMSE dan MAPE.",
+          "imageAlt": "Tampilan beranda Sistem Prediksi Harga Gula Pasir dengan ringkasan metrik dan grafik per provinsi"
+        },
+        {
+          "id": "ARC-02",
+          "title": "Mini-ERP (Enterprise Resource Planning)",
+          "role": "Full-stack",
+          "summary": "Sistem ERP internal untuk tracking cashflow dan pemasukan, manajemen payroll, serta activity log sistem."
+        },
+        {
+          "id": "ARC-03",
+          "title": "Service & Invoicing Management System",
+          "role": "Software Engineering",
+          "summary": "Aplikasi operasional untuk tracking client dan layanan, kalkulasi biaya itemized secara dinamis, serta export invoice PDF otomatis."
+        },
+        {
+          "id": "ARC-04",
+          "title": "Team Task & Workflow Management System",
+          "role": "Software Engineering",
+          "summary": "Aplikasi workflow kolaboratif dengan papan Kanban interaktif, assignment tugas karyawan, serta visibilitas progres tim."
+        },
+        {
+          "id": "ARC-05",
+          "title": "Sistem Wisata Desa (Siwida)",
+          "role": "Laravel",
+          "summary": "Portal informasi berbasis Laravel untuk destinasi wisata desa di Kecamatan Leuwiliang dengan database terstruktur dan public storage media."
+        }
+      ],
+      "contact": {
+        "headline": "Open for Software & IT roles.",
+        "lead": "Lulusan Ilmu Komputer (Universitas Pakuan, IPK 3,82/4,00) dengan 3 tahun pengalaman full-stack engineering di PT Acasta Live Entertainment. Berfokus pada end-to-end development, server security, technical roadmap yang selaras dengan bisnis, dan pemrosesan data operasional."
+      }
+    },
+    "en": {
+      "meta": {
+        "title": "Andika Pramuditya Portfolio",
+        "description": "Portfolio of Andika Pramuditya, Software Engineer, IT Support, and Systems Administrator. Technical scope, project archive, resume, and direct contact."
+      },
+      "ui": {
+        "skip": "Skip to content",
+        "navAbout": "About",
+        "navWork": "Work",
+        "navProjects": "Projects",
+        "navContact": "Contact",
+        "langLabel": "Switch language to Indonesian",
+        "langCode": "EN",
+        "modeToLight": "Switch to light theme",
+        "modeToDark": "Switch to dark theme",
+        "contactBtn": "Contact",
+        "repoLink": "View repository",
+        "copyLabel": "Copy email address",
+        "copiedLabel": "Email address copied",
+        "sendEmail": "Send email",
+        "directEmailLabel": "Direct email",
+        "resumeRowLabel": "Resume",
+        "resumeFormat": "Curriculum vitae (PDF)",
+        "profilesLabel": "Profiles",
+        "profilesValue": "GitHub and LinkedIn",
+        "locationLabel": "Location and availability",
+        "footerLine": "Software engineering, IT support, and systems administration portfolio."
+      },
+      "profile": {
+        "headline": "Andika Pramuditya",
+        "intro": "Software Engineer, IT Support, and Systems Administrator",
+        "resumeLabel": "View resume",
+        "emailLabel": "Email me",
+        "location": "Bogor Regency",
+        "availability": "Jabodetabek & Bandung",
+        "portraitAlt": "Portrait of Andika Pramuditya"
+      },
+      "sections": {
+        "workHeading": "Engineering, support, and administration",
+        "workLead": "Select a discipline to review hands-on operational responsibilities.",
+        "archiveHeading": "Systems and tooling archive",
+        "archiveLead": "Selected full-stack, forecasting, and internal operations systems."
+      },
+      "disciplines": [
+        {
+          "id": "software",
+          "label": "Software engineering",
+          "items": [
+            { "title": "Web applications", "detail": "Maintainable interfaces and APIs built with clear data models and fast load times.", "domain": "Frontend and API" },
+            { "title": "Automation scripts", "detail": "Repeatable CLI tools and scheduled jobs that remove manual operational toil.", "domain": "Python and Bash" },
+            { "title": "Testing and release", "detail": "Versioned builds, automated checks, and predictable deployment pipelines.", "domain": "Git and CI" },
+            { "title": "Documentation", "detail": "Architecture notes and onboarding guides written for the next maintainer.", "domain": "Systems docs" }
+          ]
+        },
+        {
+          "id": "support",
+          "label": "IT support",
+          "items": [
+            { "title": "Workstation provisioning", "detail": "Standardized OS imaging, device security baselines, and software rollouts.", "domain": "Endpoints" },
+            { "title": "Incident triage", "detail": "Structured root-cause analysis for hardware, network, and account tickets.", "domain": "Tier 2 and 3" },
+            { "title": "Identity and access", "detail": "Account lifecycle, least-privilege permissions, and multifactor sign-in setup.", "domain": "SSO and IAM" },
+            { "title": "Knowledge base", "detail": "Plain-language troubleshooting steps that reduce repeat support requests.", "domain": "Runbooks" }
+          ]
+        },
+        {
+          "id": "admin",
+          "label": "IT administration",
+          "items": [
+            { "title": "Server management", "detail": "Patch cycles, storage hygiene, and uptime monitoring across Linux and Windows.", "domain": "Linux and Windows" },
+            { "title": "Network reliability", "detail": "VLAN segmentation, DNS configuration, firewall rules, and VPN access.", "domain": "TCP and DNS" },
+            { "title": "Backup and recovery", "detail": "Automated snapshots and periodic restore drills to verify data integrity.", "domain": "Backups" },
+            { "title": "Asset inventory", "detail": "Tracked hardware, licenses, and renewal dates in one structured record.", "domain": "Inventory" }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "ARC-01",
+          "title": "Sistem Prediksi Harga Gula Pasir",
+          "role": "Django and ML",
+          "summary": "Django and Random Forest web app forecasting local and premium sugar prices by province, with an admin dashboard for dataset retraining and RMSE/MAPE evaluation.",
+          "imageAlt": "Homepage of Sistem Prediksi Harga Gula Pasir showing forecast metrics and province chart"
+        },
+        {
+          "id": "ARC-02",
+          "title": "Mini-ERP (Enterprise Resource Planning)",
+          "role": "Full-stack",
+          "summary": "Internal resource planning system covering cashflow and income tracking, payroll management, and structured activity logs."
+        },
+        {
+          "id": "ARC-03",
+          "title": "Service & Invoicing Management System",
+          "role": "Software engineering",
+          "summary": "Operations tool for client and service tracking, dynamic itemized cost calculations, and automated PDF invoice export."
+        },
+        {
+          "id": "ARC-04",
+          "title": "Team Task & Workflow Management System",
+          "role": "Software engineering",
+          "summary": "Collaborative workflow application with an interactive Kanban board, employee task assignments, and team progress visibility."
+        },
+        {
+          "id": "ARC-05",
+          "title": "Sistem Wisata Desa (Siwida)",
+          "role": "Laravel",
+          "summary": "Laravel information portal presenting village tourism destinations across Kecamatan Leuwiliang with seeded database records and public media storage."
+        }
+      ],
+      "contact": {
+        "headline": "Open to software and IT roles.",
+        "lead": "Computer Science graduate (Pakuan University, 3.82/4.00 GPA) with 3 years of full-stack engineering experience at PT Acasta Live Entertainment. Focused on end-to-end development, server security, founder-aligned technical roadmaps, and operational data processing."
+      }
+    }
+  }
+}

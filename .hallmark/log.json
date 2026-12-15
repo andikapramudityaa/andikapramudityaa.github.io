@@ -1,0 +1,31 @@
+[
+ {
+  "shape": "Narrative Workflow",
+  "theme": "Console",
+  "axes": "dark/grotesk-sans/chromatic-blue",
+  "hero": "Settled",
+  "nav": "floating pill",
+  "footer": "colophon block",
+  "imagery": "photographs, library 3, duotone",
+  "photos": [
+   "Acer_Swift_3_rear-right_edge.jpg",
+   "NOIRLab_HQ_Server_Racks_(6V6A0395-CC).jpg",
+   "Wikimedia_Foundation_Servers-8055_03_square.jpg"
+  ],
+  "entry": "index.html",
+  "fingerprint": "narrative-workflow/settled/floating-pill/colophon-block/dark/grotesk-sans",
+  "sections": [
+   "Hero",
+   "Showcase",
+   "Switcher",
+   "Index",
+   "Band",
+   "Footer"
+  ],
+  "signature": "single-JSON engineering dossier with duotone portrait and hairline role switcher",
+  "waived": [],
+  "prompt": "Minimal elegant portfolio for a software engineer, IT support, and IT administrator with light and dark mode, soft blue accent and dark blue background, sticky pilled nav, view resume and email contact",
+  "date": "2026-12-12",
+  "mode": "build"
+ }
+]
