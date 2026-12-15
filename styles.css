@@ -419,13 +419,28 @@ html:not(.js) .copy-btn__check {
 
 /* Hero (Settled, photo left / intro right) */
 .hero {
+  position: relative;
   min-height: calc(100dvh - var(--nav-height));
   display: flex;
   align-items: center;
   padding-block: var(--space-sm) var(--space-xl);
 }
 
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 12%, transparent) 1px, transparent 1px);
+  background-size: var(--space-lg) var(--space-lg);
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 45%, var(--color-ink) 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 45%, var(--color-ink) 20%, transparent 100%);
+}
+
 .hero__grid {
+  position: relative;
+  z-index: var(--z-base);
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: var(--space-2xl);
@@ -440,6 +455,8 @@ html:not(.js) .copy-btn__check {
   border: 0;
   border-radius: 0;
   outline: none;
+  -webkit-mask-image: linear-gradient(to bottom, var(--color-ink) 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, var(--color-ink) 82%, transparent 100%);
 }
 
 .hero__media > img {
