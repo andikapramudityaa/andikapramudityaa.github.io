@@ -31,31 +31,3 @@ Minimal, fast-loading static portfolio website built for **Software Engineering*
         ├── my-pic.png           # Hero portrait cutout
         └── rfr-sugar-price.png  # Lead project screenshot
 ```
-
-## Local Preview
-
-Because `js/app.js` loads `data/portfolio.json` via `fetch()`, preview the site through a local static server rather than opening `index.html` directly via `file://`:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000` in your browser.
-
-## Updating Content
-
-1. **Profile, disciplines, projects, and contact**: Edit `data/portfolio.json`.
-2. **Portrait or project screenshots**: Place images in `assets/images/` and update the paths in `data/portfolio.json` (and `index.html` fallback `<img>` tags if desired).
-3. **Resume**: Replace `assets/document/CV.pdf` or point `profile.resumeUrl` in `data/portfolio.json` to a new file/URL.
-
-## Deploying to GitHub Pages
-
-1. Push your default branch (e.g., `main`) to GitHub.
-2. Open your repository on GitHub and go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-4. Select your branch (`main`) and folder **`/ (root)`**, then click **Save**.
-5. GitHub Pages will publish the site at:
-   - `https://<username>.github.io/` (if the repository is named `<username>.github.io`), or
-   - `https://<username>.github.io/<repository-name>/` (for a project repository).
-
-All asset and JSON paths are relative (`./styles.css`, `./js/app.js`, `./data/portfolio.json`, `assets/...`), so the site works cleanly on both root user pages and subpath project pages without extra configuration.
