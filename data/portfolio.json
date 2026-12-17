@@ -1,5 +1,5 @@
 {
-  "defaultLang": "id",
+  "fallbackLang": "en",
   "shared": {
     "name": "Andika Pramuditya",
     "resumeUrl": "assets/document/CV.pdf",

@@ -39,3 +39,18 @@
   --color-photo-dark: oklch(20% 0.026 252); --color-photo-light: oklch(96% 0.008 250);
   --body-weight: 400;
 }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-mode]) {
+    color-scheme: light;
+    --color-paper: oklch(97% 0.008 250); --color-paper-2: oklch(93.5% 0.012 250); --color-paper-3: oklch(89.5% 0.016 250);
+    --color-ink: oklch(19% 0.024 252); --color-ink-2: oklch(34% 0.022 252); --color-muted: oklch(45% 0.020 252);
+    --color-rule: oklch(83% 0.016 250); --color-rule-2: oklch(68% 0.020 250);
+    --color-accent: oklch(47% 0.13 248); --color-accent-ink: oklch(98% 0.005 250); --color-accent-soft: oklch(86% 0.055 248); --color-focus: oklch(45% 0.16 248);
+    --color-cool: oklch(45% 0.13 248); --color-cool-soft: oklch(91% 0.028 248);
+    --color-error: oklch(48% 0.16 27); --color-success: oklch(45% 0.13 150);
+    --color-ok: oklch(45% 0.13 150); --color-ok-soft: oklch(92% 0.03 150); --color-bad: oklch(48% 0.16 25); --color-bad-soft: oklch(92% 0.03 25);
+    --color-photo-dark: oklch(20% 0.026 252); --color-photo-light: oklch(96% 0.008 250);
+    --body-weight: 400;
+  }
+}

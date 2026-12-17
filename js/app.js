@@ -1,20 +1,36 @@
 (() => {
   let portfolioData = null;
-  let activeLang = document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
+
+  const detectBrowserMode = () =>
+    window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+  const detectBrowserLang = (fallback = 'en') => {
+    const langs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || fallback];
+    for (const locale of langs) {
+      const code = String(locale || '').toLowerCase();
+      if (code.startsWith('id')) return 'id';
+      if (code.startsWith('en')) return 'en';
+    }
+    return fallback;
+  };
+
+  let activeLang = document.documentElement.dataset.lang === 'id' ? 'id' : detectBrowserLang('en');
 
   const getUiText = (key, fallback) => {
     return portfolioData?.translations?.[activeLang]?.ui?.[key] ?? fallback;
   };
 
-  // 1. Theme toggle (Dark / Light)
+  // 1. Theme toggle (defaults to browser prefers-color-scheme, persists only overrides)
   const toggle = document.getElementById('mode-toggle');
   const syncToggle = () => {
     if (!toggle) return;
     const isLight = document.documentElement.dataset.mode === 'light';
     toggle.setAttribute('aria-pressed', String(isLight));
     const label = isLight
-      ? getUiText('modeToDark', activeLang === 'id' ? 'Ganti ke tema gelap' : 'Switch to dark theme')
-      : getUiText('modeToLight', activeLang === 'id' ? 'Ganti ke tema terang' : 'Switch to light theme');
+      ? getUiText('modeToDark', activeLang === 'id' ? 'Ganti ke dark mode' : 'Switch to dark theme')
+      : getUiText('modeToLight', activeLang === 'id' ? 'Ganti ke light mode' : 'Switch to light theme');
     toggle.setAttribute('aria-label', label);
     toggle.setAttribute('title', label);
   };
@@ -23,7 +39,24 @@
     toggle.addEventListener('click', () => {
       const next = document.documentElement.dataset.mode === 'light' ? 'dark' : 'light';
       document.documentElement.dataset.mode = next;
-      try { localStorage.setItem('portfolio-mode', next); } catch (_) {}
+      try {
+        if (next === detectBrowserMode()) {
+          localStorage.removeItem('portfolio-mode');
+        } else {
+          localStorage.setItem('portfolio-mode', next);
+        }
+      } catch (_) {}
+      syncToggle();
+    });
+  }
+
+  if (window.matchMedia) {
+    const schemeQuery = window.matchMedia('(prefers-color-scheme: light)');
+    schemeQuery.addEventListener('change', (e) => {
+      let savedMode = null;
+      try { savedMode = localStorage.getItem('portfolio-mode'); } catch (_) {}
+      if (savedMode === 'light' || savedMode === 'dark') return;
+      document.documentElement.dataset.mode = e.matches ? 'light' : 'dark';
       syncToggle();
     });
   }
@@ -442,10 +475,24 @@
   if (langToggle) {
     langToggle.addEventListener('click', () => {
       const next = activeLang === 'id' ? 'en' : 'id';
-      try { localStorage.setItem('portfolio-lang', next); } catch (_) {}
+      const fallback = portfolioData?.fallbackLang || 'en';
+      try {
+        if (next === detectBrowserLang(fallback)) {
+          localStorage.removeItem('portfolio-lang');
+        } else {
+          localStorage.setItem('portfolio-lang', next);
+        }
+      } catch (_) {}
       applyLanguage(next, true);
     });
   }
+
+  window.addEventListener('languagechange', () => {
+    let savedLang = null;
+    try { savedLang = localStorage.getItem('portfolio-lang'); } catch (_) {}
+    if (savedLang === 'id' || savedLang === 'en') return;
+    applyLanguage(detectBrowserLang(portfolioData?.fallbackLang || 'en'), false);
+  });
 
   // 7. Hydrate from single bilingual JSON data file (data/portfolio.json)
   fetch('./data/portfolio.json')
@@ -458,10 +505,10 @@
       const initialLang =
         savedLang === 'id' || savedLang === 'en'
           ? savedLang
-          : data.defaultLang || 'id';
+          : detectBrowserLang(data.fallbackLang || 'en');
       applyLanguage(initialLang, false);
     })
     .catch(() => {
-      // Static Indonesian HTML fallback remains intact on file:// or offline environments.
+      // Static HTML fallback remains intact on file:// or offline environments.
     });
 })();

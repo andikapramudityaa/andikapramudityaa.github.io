@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-mode="dark" data-lang="id">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,17 +8,27 @@
   <meta name="description" content="Portofolio Andika Pramuditya, Software Engineer, IT Support, dan System Administrator. Cakupan teknis, arsip proyek, CV, dan kontak langsung.">
   <script>
     document.documentElement.classList.add('js');
-    try {
-      const savedMode = localStorage.getItem('portfolio-mode');
-      if (savedMode === 'light' || savedMode === 'dark') {
-        document.documentElement.dataset.mode = savedMode;
+    (() => {
+      let savedMode = null;
+      let savedLang = null;
+      try {
+        savedMode = localStorage.getItem('portfolio-mode');
+        savedLang = localStorage.getItem('portfolio-lang');
+      } catch (_) {}
+      const preferredMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.mode = savedMode === 'light' || savedMode === 'dark' ? savedMode : preferredMode;
+
+      const langs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+      let preferredLang = 'en';
+      for (const locale of langs) {
+        const code = String(locale || '').toLowerCase();
+        if (code.startsWith('id')) { preferredLang = 'id'; break; }
+        if (code.startsWith('en')) { preferredLang = 'en'; break; }
       }
-      const savedLang = localStorage.getItem('portfolio-lang');
-      if (savedLang === 'id' || savedLang === 'en') {
-        document.documentElement.dataset.lang = savedLang;
-        document.documentElement.lang = savedLang;
-      }
-    } catch (_) {}
+      const resolvedLang = savedLang === 'id' || savedLang === 'en' ? savedLang : preferredLang;
+      document.documentElement.dataset.lang = resolvedLang;
+      document.documentElement.lang = resolvedLang;
+    })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
