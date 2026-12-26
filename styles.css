@@ -351,11 +351,15 @@ html:not(.js) .copy-btn__check {
 
 .section-projects {
   padding-top: var(--section-gap-l);
+  /* Anchor onto the section heading, not the oversized top padding. */
+  scroll-margin-top: calc(-1 * var(--section-gap-l));
 }
 
 .section-contact {
   margin-top: var(--section-gap-l);
   padding-block: var(--section-gap-s);
+  /* Land the heading at the same offset as the Roles section. */
+  scroll-margin-top: calc(var(--space-xl) - var(--section-gap-s));
   background: var(--color-paper-2);
   border-top: var(--rule-hair) solid var(--color-rule);
   border-bottom: var(--rule-hair) solid var(--color-rule);
@@ -1148,6 +1152,8 @@ html:not(.js) .copy-btn__check {
 /* Colophon Footer */
 .site-footer {
   padding-block: var(--space-2xl);
+  /* Extra tail room so #contact can land its heading below the sticky nav. */
+  padding-bottom: var(--space-4xl);
 }
 
 .footer-colophon {
