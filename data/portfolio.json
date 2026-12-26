@@ -74,9 +74,13 @@
       "ui": {
         "skip": "Langsung ke konten",
         "navAbout": "Tentang",
-        "navWork": "Karya",
+        "navRoles": "Peran",
+        "navSkills": "Keahlian",
         "navProjects": "Proyek",
         "navContact": "Kontak",
+        "menu": "Menu",
+        "menuOpen": "Buka navigasi",
+        "menuClose": "Tutup navigasi",
         "langLabel": "Ganti bahasa ke Inggris",
         "langCode": "ID",
         "modeToLight": "Ganti ke light mode",
@@ -110,10 +114,12 @@
         "portraitAlt": "Foto Andika Pramuditya"
       },
       "sections": {
-        "workHeading": "Software Engineering, IT Support, dan IT Administration",
-        "workLead": "Pilih bidang untuk melihat fokus tanggung jawab operasional secara langsung.",
-        "archiveHeading": "Arsip sistem dan proyek",
-        "archiveLead": "Pilihan proyek full-stack, prediksi data, dan sistem operasional internal.",
+        "rolesHeading": "Software Engineering, IT Support, dan IT Administration",
+        "rolesLead": "Pilih peran untuk melihat fokus tanggung jawab operasional secara langsung.",
+        "skillsHeading": "Keahlian teknis",
+        "skillsLead": "Keahlian yang dipakai di portofolio dan proyek — dari antarmuka dan backend hingga data serta operasional sistem.",
+        "projectsHeading": "Proyek dan sistem pilihan",
+        "projectsLead": "Pilihan proyek full-stack, prediksi data, dan sistem operasional internal.",
         "caseHeading": "Rebuild dan redesign",
         "caseLead": "Tiga sistem yang dibangun ulang atau didesain ulang pada 2026 — lengkap dengan keputusan desain dan langkah pengerjaannya."
       },
@@ -147,6 +153,33 @@
             { "title": "Backup & Recovery", "detail": "Snapshot otomatis dan uji restore berkala untuk menjaga keamanan serta keutuhan data.", "domain": "Backups" },
             { "title": "Asset Inventory", "detail": "Pencatatan hardware, lisensi, dan jadwal renewal dalam satu arsip yang terstruktur.", "domain": "Inventory" }
           ]
+        }
+      ],
+      "skills": [
+        {
+          "title": "Frontend & Web UI",
+          "note": "Antarmuka responsif dengan mode terang/gelap, animasi yang terkendali, dan aksesibilitas keyboard.",
+          "items": ["HTML & CSS", "JavaScript", "TypeScript", "React 19", "Next.js 16", "Tailwind CSS v4", "Blade", "Vite", "Leaflet", "WCAG AA"]
+        },
+        {
+          "title": "Backend & Data",
+          "note": "Aplikasi full-stack dengan autentikasi, validasi, aturan domain, dan database relasional.",
+          "items": ["Django", "Laravel 13", "PHP", "Python", "Node.js", "SQLite", "MariaDB / MySQL", "Drizzle ORM", "Auth.js v5", "Zod", "REST APIs"]
+        },
+        {
+          "title": "Data & Machine Learning",
+          "note": "Prakiraan harga gula pasir dengan Random Forest, penyiapan data, dan evaluasi model per provinsi.",
+          "items": ["pandas", "NumPy", "scikit-learn", "statsmodels", "matplotlib", "Random Forest Regressor", "RMSE & MAPE", "Jupyter Notebook", "django-q"]
+        },
+        {
+          "title": "Quality, Release & Tooling",
+          "note": "Alur rilis yang konsisten dengan pengujian otomatis, container, dan dokumentasi serah terima.",
+          "items": ["Git", "CI/CD", "Playwright", "Vitest", "PHPUnit", "Podman / Docker", "Bash", "Technical documentation", "Penpot"]
+        },
+        {
+          "title": "Systems & IT Support",
+          "note": "Operasional endpoint, identitas, jaringan, dan pemulihan data agar tim tetap produktif.",
+          "items": ["Linux & Windows", "Workstation provisioning", "Incident triage", "IAM & MFA", "VLAN, DNS & VPN", "Firewall rules", "Backup & restore", "Uptime monitoring", "Asset inventory"]
         }
       ],
       "projects": [
@@ -198,7 +231,7 @@
           "title": "Siwida — Sistem Informasi Wisata Desa",
           "role": "Laravel",
           "kindLabel": "Didesain ulang",
-          "summary": "Desain ulang portal wisata Desa Leuwiliang: situs publik bernuansa editorial untuk menjelajah destinasi dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.",
+          "summary": "Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial untuk menjelajah destinasi di 11 desa dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.",
           "imageAlt": "Beranda Siwida dengan hero hijau tua bertuliskan Temukan sisi lain Leuwiliang dan kartu destinasi",
           "record": [
             { "title": "Data demo untuk mendesain", "detail": "Seeder menyiapkan 11 desa, 30 destinasi, 12 pengguna, 20 permintaan, dan ilustrasi SVG agar setiap layar dirancang dengan konten nyata." },
@@ -222,9 +255,13 @@
       "ui": {
         "skip": "Skip to content",
         "navAbout": "About",
-        "navWork": "Work",
+        "navRoles": "Roles",
+        "navSkills": "Skills",
         "navProjects": "Projects",
         "navContact": "Contact",
+        "menu": "Menu",
+        "menuOpen": "Open navigation",
+        "menuClose": "Close navigation",
         "langLabel": "Switch language to Indonesian",
         "langCode": "EN",
         "modeToLight": "Switch to light theme",
@@ -258,10 +295,12 @@
         "portraitAlt": "Portrait of Andika Pramuditya"
       },
       "sections": {
-        "workHeading": "Engineering, support, and administration",
-        "workLead": "Select a discipline to review hands-on operational responsibilities.",
-        "archiveHeading": "Systems and tooling archive",
-        "archiveLead": "Selected full-stack, forecasting, and internal operations systems.",
+        "rolesHeading": "Engineering, Support, and Administration",
+        "rolesLead": "Select a role to review hands-on operational responsibilities.",
+        "skillsHeading": "Technical skills",
+        "skillsLead": "Skills used across my portfolio and projects — from interface and backend work to data and systems operations.",
+        "projectsHeading": "Selected projects and systems",
+        "projectsLead": "Selected full-stack, forecasting, and internal operations systems.",
         "caseHeading": "Rebuild and redesign",
         "caseLead": "Three systems rebuilt or redesigned in 2026 — with the design decisions and delivery steps behind each one."
       },
@@ -295,6 +334,33 @@
             { "title": "Backup and recovery", "detail": "Automated snapshots and periodic restore drills to verify data integrity.", "domain": "Backups" },
             { "title": "Asset inventory", "detail": "Tracked hardware, licenses, and renewal dates in one structured record.", "domain": "Inventory" }
           ]
+        }
+      ],
+      "skills": [
+        {
+          "title": "Frontend & Web UI",
+          "note": "Responsive interfaces with light/dark modes, restrained motion, and keyboard accessibility.",
+          "items": ["HTML & CSS", "JavaScript", "TypeScript", "React 19", "Next.js 16", "Tailwind CSS v4", "Blade", "Vite", "Leaflet", "WCAG AA"]
+        },
+        {
+          "title": "Backend & Data",
+          "note": "Full-stack applications with authentication, validation, domain rules, and relational databases.",
+          "items": ["Django", "Laravel 13", "PHP", "Python", "Node.js", "SQLite", "MariaDB / MySQL", "Drizzle ORM", "Auth.js v5", "Zod", "REST APIs"]
+        },
+        {
+          "title": "Data & Machine Learning",
+          "note": "Sugar-price forecasting with Random Forest, data preparation, and per-province model evaluation.",
+          "items": ["pandas", "NumPy", "scikit-learn", "statsmodels", "matplotlib", "Random Forest Regressor", "RMSE & MAPE", "Jupyter Notebook", "django-q"]
+        },
+        {
+          "title": "Quality, Release & Tooling",
+          "note": "Predictable releases with automated checks, containers, and handover documentation.",
+          "items": ["Git", "CI/CD", "Playwright", "Vitest", "PHPUnit", "Podman / Docker", "Bash", "Technical documentation", "Penpot"]
+        },
+        {
+          "title": "Systems & IT Support",
+          "note": "Endpoint, identity, network, and recovery operations that keep teams productive.",
+          "items": ["Linux & Windows", "Workstation provisioning", "Incident triage", "IAM & MFA", "VLAN, DNS & VPN", "Firewall rules", "Backup & restore", "Uptime monitoring", "Asset inventory"]
         }
       ],
       "projects": [
@@ -346,7 +412,7 @@
           "title": "Siwida — Sistem Informasi Wisata Desa",
           "role": "Laravel",
           "kindLabel": "Redesigned",
-          "summary": "A redesign of the Leuwiliang village tourism portal: a warm, editorial public site for discovering destinations and submitting suggestions, plus an admin workspace for tourism data and accounts.",
+          "summary": "A redesign of the tourism information portal for every village in Kecamatan Leuwiliang, Bogor Regency: a warm, editorial public site for discovering destinations across 11 villages and submitting suggestions, plus an admin workspace for tourism data and accounts.",
           "imageAlt": "Siwida homepage with a dark green hero reading Temukan sisi lain Leuwiliang and destination cards",
           "record": [
             { "title": "Demo data to design against", "detail": "Seeders provide 11 villages, 30 destinations, 12 users, 20 requests, and SVG illustrations so every screen could be designed with real content." },

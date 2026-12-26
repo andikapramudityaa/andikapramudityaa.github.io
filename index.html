@@ -41,9 +41,20 @@
   <header class="site-header">
     <div class="container nav-shell">
       <nav class="pill-nav" aria-label="Navigasi utama">
-        <ul class="pill-nav__links">
+        <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka navigasi" title="Buka navigasi">
+          <svg class="nav-toggle__open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="nav-toggle__close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+          <span class="nav-toggle__label" data-i18n="menu">Menu</span>
+        </button>
+        <ul class="pill-nav__links" id="primary-nav">
           <li><a class="pill-nav__link target-current" href="#about" aria-current="true" data-i18n="navAbout">Tentang</a></li>
-          <li><a class="pill-nav__link" href="#work" data-i18n="navWork">Karya</a></li>
+          <li><a class="pill-nav__link" href="#roles" data-i18n="navRoles">Peran</a></li>
+          <li><a class="pill-nav__link" href="#skills" data-i18n="navSkills">Keahlian</a></li>
+          <li><a class="pill-nav__link" href="#projects" data-i18n="navProjects">Proyek</a></li>
           <li><a class="pill-nav__link" href="#contact" data-i18n="navContact">Kontak</a></li>
         </ul>
         <span class="pill-nav__divider" aria-hidden="true"></span>
@@ -113,11 +124,11 @@
       </div>
     </section>
 
-    <section id="work" class="section-work" tabindex="-1">
+    <section id="roles" class="section-roles" tabindex="-1">
       <div class="container">
         <div class="section-head" data-reveal style="--i: 0">
-          <h2 data-field="work-heading">Software Engineering, IT Support, dan IT Administration</h2>
-          <p class="lead section-head__lead" data-field="work-lead">Pilih bidang untuk melihat fokus tanggung jawab operasional secara langsung.</p>
+          <h2 data-field="roles-heading">Software Engineering, IT Support, dan IT Administration</h2>
+          <p class="lead section-head__lead" data-field="roles-lead">Pilih peran untuk melihat fokus tanggung jawab operasional secara langsung.</p>
         </div>
 
         <div data-switch data-reveal style="--i: 1">
@@ -205,11 +216,111 @@
       </div>
     </section>
 
-    <section id="archive" class="section-archive" tabindex="-1">
+    <section id="skills" class="section-skills" tabindex="-1">
       <div class="container">
         <div class="section-head" data-reveal style="--i: 0">
-          <h2 data-field="archive-heading">Arsip sistem dan proyek</h2>
-          <p class="lead section-head__lead" data-field="archive-lead">Pilihan proyek full-stack, prediksi data, dan sistem operasional internal.</p>
+          <h2 data-field="skills-heading">Keahlian teknis</h2>
+          <p class="lead section-head__lead" data-field="skills-lead">Keahlian yang dipakai di portofolio dan proyek — dari antarmuka dan backend hingga data serta operasional sistem.</p>
+        </div>
+
+        <dl class="skill-groups" data-field="skill-groups" data-reveal style="--i: 1">
+          <div class="skill-row">
+            <dt class="skill-row__title">Frontend &amp; Web UI</dt>
+            <dd class="skill-row__content">
+              <p class="skill-row__note">Antarmuka responsif dengan mode terang/gelap, animasi yang terkendali, dan aksesibilitas keyboard.</p>
+              <ul class="skill-tags">
+                <li class="skill-tag">HTML &amp; CSS</li>
+                <li class="skill-tag">JavaScript</li>
+                <li class="skill-tag">TypeScript</li>
+                <li class="skill-tag">React 19</li>
+                <li class="skill-tag">Next.js 16</li>
+                <li class="skill-tag">Tailwind CSS v4</li>
+                <li class="skill-tag">Blade</li>
+                <li class="skill-tag">Vite</li>
+                <li class="skill-tag">Leaflet</li>
+                <li class="skill-tag">WCAG AA</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-row__title">Backend &amp; Data</dt>
+            <dd class="skill-row__content">
+              <p class="skill-row__note">Aplikasi full-stack dengan autentikasi, validasi, aturan domain, dan database relasional.</p>
+              <ul class="skill-tags">
+                <li class="skill-tag">Django</li>
+                <li class="skill-tag">Laravel 13</li>
+                <li class="skill-tag">PHP</li>
+                <li class="skill-tag">Python</li>
+                <li class="skill-tag">Node.js</li>
+                <li class="skill-tag">SQLite</li>
+                <li class="skill-tag">MariaDB / MySQL</li>
+                <li class="skill-tag">Drizzle ORM</li>
+                <li class="skill-tag">Auth.js v5</li>
+                <li class="skill-tag">Zod</li>
+                <li class="skill-tag">REST APIs</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-row__title">Data &amp; Machine Learning</dt>
+            <dd class="skill-row__content">
+              <p class="skill-row__note">Prakiraan harga gula pasir dengan Random Forest, penyiapan data, dan evaluasi model per provinsi.</p>
+              <ul class="skill-tags">
+                <li class="skill-tag">pandas</li>
+                <li class="skill-tag">NumPy</li>
+                <li class="skill-tag">scikit-learn</li>
+                <li class="skill-tag">statsmodels</li>
+                <li class="skill-tag">matplotlib</li>
+                <li class="skill-tag">Random Forest Regressor</li>
+                <li class="skill-tag">RMSE &amp; MAPE</li>
+                <li class="skill-tag">Jupyter Notebook</li>
+                <li class="skill-tag">django-q</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-row__title">Quality, Release &amp; Tooling</dt>
+            <dd class="skill-row__content">
+              <p class="skill-row__note">Alur rilis yang konsisten dengan pengujian otomatis, container, dan dokumentasi serah terima.</p>
+              <ul class="skill-tags">
+                <li class="skill-tag">Git</li>
+                <li class="skill-tag">CI/CD</li>
+                <li class="skill-tag">Playwright</li>
+                <li class="skill-tag">Vitest</li>
+                <li class="skill-tag">PHPUnit</li>
+                <li class="skill-tag">Podman / Docker</li>
+                <li class="skill-tag">Bash</li>
+                <li class="skill-tag">Technical documentation</li>
+                <li class="skill-tag">Penpot</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-row__title">Systems &amp; IT Support</dt>
+            <dd class="skill-row__content">
+              <p class="skill-row__note">Operasional endpoint, identitas, jaringan, dan pemulihan data agar tim tetap produktif.</p>
+              <ul class="skill-tags">
+                <li class="skill-tag">Linux &amp; Windows</li>
+                <li class="skill-tag">Workstation provisioning</li>
+                <li class="skill-tag">Incident triage</li>
+                <li class="skill-tag">IAM &amp; MFA</li>
+                <li class="skill-tag">VLAN, DNS &amp; VPN</li>
+                <li class="skill-tag">Firewall rules</li>
+                <li class="skill-tag">Backup &amp; restore</li>
+                <li class="skill-tag">Uptime monitoring</li>
+                <li class="skill-tag">Asset inventory</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="projects" class="section-projects" tabindex="-1">
+      <div class="container">
+        <div class="section-head" data-reveal style="--i: 0">
+          <h2 data-field="projects-heading">Proyek dan sistem pilihan</h2>
+          <p class="lead section-head__lead" data-field="projects-lead">Pilihan proyek full-stack, prediksi data, dan sistem operasional internal.</p>
         </div>
 
         <div class="archive-grid" data-reveal style="--i: 1">
@@ -421,7 +532,7 @@
                 </span>
               </p>
               <h3 class="case-card__title">Siwida — Sistem Informasi Wisata Desa</h3>
-              <p class="case-card__summary">Desain ulang portal wisata Desa Leuwiliang: situs publik bernuansa editorial untuk menjelajah destinasi dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.</p>
+              <p class="case-card__summary">Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial untuk menjelajah destinasi di 11 desa dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.</p>
               <p class="case-card__stack">Laravel 13 · Blade · Tailwind CSS v4 · Vite · MariaDB · Leaflet</p>
               <details class="build-record">
                 <summary class="build-record__summary">
@@ -545,8 +656,9 @@
         <p class="footer-colophon__line" data-i18n="footerLine">Portofolio Software Engineering, IT Support, dan System Administration.</p>
         <ul class="footer-nav">
           <li><a href="#about" data-i18n="navAbout">Tentang</a></li>
-          <li><a href="#work" data-i18n="navWork">Karya</a></li>
-          <li><a href="#archive" data-i18n="navProjects">Proyek</a></li>
+          <li><a href="#roles" data-i18n="navRoles">Peran</a></li>
+          <li><a href="#skills" data-i18n="navSkills">Keahlian</a></li>
+          <li><a href="#projects" data-i18n="navProjects">Proyek</a></li>
           <li><a href="#contact" data-i18n="navContact">Kontak</a></li>
         </ul>
       </div>

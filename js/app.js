@@ -110,6 +110,51 @@
     if (current) moveIndicator(current, false);
   };
 
+  // Expandable navigation for narrow viewports
+  const pillNav = document.querySelector('.pill-nav');
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileNavQuery = window.matchMedia('(max-width: 48rem)');
+  let menuOpen = false;
+
+  const syncMenuToggleLabel = () => {
+    if (!navToggle) return;
+    const isOpen = menuOpen && mobileNavQuery.matches;
+    const fallbackOpen = activeLang === 'id' ? 'Buka navigasi' : 'Open navigation';
+    const fallbackClose = activeLang === 'id' ? 'Tutup navigasi' : 'Close navigation';
+    const label = getUiText(isOpen ? 'menuClose' : 'menuOpen', isOpen ? fallbackClose : fallbackOpen);
+    navToggle.setAttribute('aria-label', label);
+    navToggle.setAttribute('title', label);
+  };
+
+  const setMenuOpen = (open, focusToggle = false) => {
+    if (!pillNav || !navToggle) return;
+    menuOpen = Boolean(open) && mobileNavQuery.matches;
+    pillNav.classList.toggle('is-open', menuOpen);
+    navToggle.setAttribute('aria-expanded', String(menuOpen));
+    syncMenuToggleLabel();
+    if (!menuOpen && focusToggle) navToggle.focus();
+  };
+
+  if (pillNav && navToggle) {
+    navToggle.addEventListener('click', () => setMenuOpen(!menuOpen));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuOpen) setMenuOpen(false, true);
+    });
+    document.addEventListener('click', (e) => {
+      if (menuOpen && !pillNav.contains(e.target)) setMenuOpen(false);
+    });
+    document.addEventListener('focusin', (e) => {
+      if (menuOpen && !pillNav.contains(e.target)) setMenuOpen(false);
+    });
+    const handleNavViewportChange = () => {
+      setMenuOpen(false);
+      requestAnimationFrame(realignIndicator);
+    };
+    if (mobileNavQuery.addEventListener) mobileNavQuery.addEventListener('change', handleNavViewportChange);
+    else if (mobileNavQuery.addListener) mobileNavQuery.addListener(handleNavViewportChange);
+    syncMenuToggleLabel();
+  }
+
   const setActiveNav = (activeId, shouldPop = true) => {
     let activeLink = null;
     navLinks.forEach((link) => {
@@ -125,6 +170,11 @@
 
   navLinks.forEach((link) => {
     link.addEventListener('click', () => {
+      if (menuOpen) {
+        setMenuOpen(false);
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) requestAnimationFrame(() => target.focus({ preventScroll: true }));
+      }
       if (supportsNativeSpy) {
         moveIndicator(link, true);
       } else {
@@ -460,12 +510,48 @@
     }
 
     if (t.sections) {
-      setText('[data-field="work-heading"]', t.sections.workHeading);
-      setText('[data-field="work-lead"]', t.sections.workLead);
-      setText('[data-field="archive-heading"]', t.sections.archiveHeading);
-      setText('[data-field="archive-lead"]', t.sections.archiveLead);
+      setText('[data-field="roles-heading"]', t.sections.rolesHeading);
+      setText('[data-field="roles-lead"]', t.sections.rolesLead);
+      setText('[data-field="skills-heading"]', t.sections.skillsHeading);
+      setText('[data-field="skills-lead"]', t.sections.skillsLead);
+      setText('[data-field="projects-heading"]', t.sections.projectsHeading);
+      setText('[data-field="projects-lead"]', t.sections.projectsLead);
       setText('[data-field="case-heading"]', t.sections.caseHeading);
       setText('[data-field="case-lead"]', t.sections.caseLead);
+    }
+
+    if (Array.isArray(t.skills)) {
+      const skillGroups = document.querySelector('[data-field="skill-groups"]');
+      if (skillGroups) {
+        skillGroups.replaceChildren(
+          ...t.skills.map((group) => {
+            const row = document.createElement('div');
+            row.className = 'skill-row';
+            const dt = document.createElement('dt');
+            dt.className = 'skill-row__title';
+            dt.textContent = group.title || '';
+            const dd = document.createElement('dd');
+            dd.className = 'skill-row__content';
+            if (group.note) {
+              const note = document.createElement('p');
+              note.className = 'skill-row__note';
+              note.textContent = group.note;
+              dd.append(note);
+            }
+            const list = document.createElement('ul');
+            list.className = 'skill-tags';
+            (Array.isArray(group.items) ? group.items : []).forEach((item) => {
+              const li = document.createElement('li');
+              li.className = 'skill-tag';
+              li.textContent = item;
+              list.append(li);
+            });
+            dd.append(list);
+            row.append(dt, dd);
+            return row;
+          })
+        );
+      }
     }
 
     if (Array.isArray(t.disciplines)) {
@@ -592,6 +678,7 @@
       if (Object.keys(filtered).length) window.hallmarkSlots(filtered);
     }
 
+    syncMenuToggleLabel();
     requestAnimationFrame(realignIndicator);
   };
 
