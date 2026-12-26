@@ -5,6 +5,7 @@ Minimal, fast-loading static portfolio website built for **Software Engineering*
 ## Features
 
 - **Rebuild & Redesign Records** — Refreshed projects (Ledgerly, TeamWork, Siwida) appear as case cards with a screenshot, stack, and an expandable build-record timeline, alongside the repo, technical notes, and design files.
+- **Click-to-Enlarge Project Shots** — Project images are links that open a native dialog lightbox with title and description, keyboard support, Esc/backdrop closing, and focus return; without JavaScript they open the full image directly.
 - **Single JSON Data Source** — Update bio, resume link, disciplines, projects, socials, and contact details in both Indonesian (`id`) and English (`en`) directly in `data/portfolio.json`, with full static HTML fallback when JavaScript is disabled.
 - **Bilingual EN / ID Toggle** — Defaults to the visitor's browser language (`navigator.languages`, falling back to `en`) with instant manual toggling in the sticky pill navbar and `localStorage` override persistence.
 - **Fixed Dark Console Theme** — Dark blue OKLCH palette with soft blue accent kept as the single visual identity; native UI controls follow the dark color-scheme.

@@ -97,6 +97,8 @@
         "phaseUnit": "tahap",
         "docsLink": "Catatan teknis",
         "designLink": "File desain",
+        "enlargeImage": "Perbesar gambar",
+        "closeImage": "Tutup gambar",
         "beforeYear": "sebelum",
         "afterYear": "sesudah",
         "footerLine": "Portofolio Software Engineering, IT Support, dan System Administration."
@@ -246,6 +248,8 @@
         "phaseUnit": "phases",
         "docsLink": "Technical notes",
         "designLink": "Design file",
+        "enlargeImage": "Enlarge image",
+        "closeImage": "Close image",
         "beforeYear": "before",
         "afterYear": "after",
         "footerLine": "Software engineering, IT support, and systems administration portfolio."

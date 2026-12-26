@@ -290,6 +290,9 @@
     return node;
   };
 
+  const expandIconSvg =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>';
+
   const createExternalLink = (href, label) => {
     const link = createEl('a', 'archive-link');
     link.href = href;
@@ -325,6 +328,10 @@
 
     const figure = createEl('figure', 'case-card__media');
     if (asset.image?.src) {
+      const shot = createEl('a', 'project-shot');
+      shot.href = asset.image.src;
+      shot.target = '_blank';
+      shot.rel = 'noopener noreferrer';
       const img = document.createElement('img');
       img.src = asset.image.src;
       if (asset.image.width) img.width = asset.image.width;
@@ -332,7 +339,11 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       img.alt = proj.imageAlt || proj.title || '';
-      figure.append(img);
+      const hint = createEl('span', 'project-shot__hint');
+      hint.setAttribute('aria-hidden', 'true');
+      hint.innerHTML = expandIconSvg;
+      shot.append(img, hint);
+      figure.append(shot);
     }
 
     const body = createEl('div', 'case-card__body');
@@ -423,6 +434,11 @@
         copyBtn.setAttribute('aria-label', t.ui.copyLabel);
         copyBtn.setAttribute('title', t.ui.copyLabel);
       }
+      const closeLightboxButton = document.querySelector('[data-lightbox-close]');
+      if (closeLightboxButton && t.ui.closeImage) {
+        closeLightboxButton.setAttribute('aria-label', t.ui.closeImage);
+        closeLightboxButton.setAttribute('title', t.ui.closeImage);
+      }
       syncMenuToggleLabel();
     }
 
@@ -431,8 +447,6 @@
       void langCodeEl.offsetWidth;
       langCodeEl.classList.add('is-swapping');
     }
-
-    const slotUpdates = {};
 
     if (t.profile) {
       setText('[data-field="headline"]', t.profile.headline || shared.name);
@@ -528,11 +542,12 @@
             leadLink.hidden = true;
           }
         }
-        if (leadAsset.image?.src) {
-          slotUpdates['work-2'] = {
-            src: leadAsset.image.src,
-            alt: lead.imageAlt || ''
-          };
+        const leadImg = document.querySelector('.archive-lead__media img');
+        if (leadImg && leadAsset.image?.src) {
+          if (leadImg.getAttribute('src') !== leadAsset.image.src) leadImg.src = leadAsset.image.src;
+          if (lead.imageAlt) leadImg.alt = lead.imageAlt;
+          const leadShot = leadImg.closest('.project-shot');
+          if (leadShot) leadShot.href = leadAsset.image.src;
         }
       }
 
@@ -583,24 +598,20 @@
           ...cases.map((proj) => buildCaseCard(proj, assets[proj.id] || {}, t, openIds.has(proj.id)))
         );
       }
+
+      document.querySelectorAll('.project-shot').forEach((shot) => {
+        const title =
+          shot.closest('.case-card')?.querySelector('.case-card__title')?.textContent ||
+          shot.closest('.archive-lead')?.querySelector('.archive-lead__title')?.textContent ||
+          '';
+        const label = t.ui?.enlargeImage || 'Enlarge image';
+        shot.setAttribute('aria-label', title ? `${label}: ${title}` : label);
+      });
     }
 
     if (t.contact) {
       setText('[data-field="contact-headline"]', t.contact.headline);
       setText('[data-field="contact-lead"]', t.contact.lead);
-    }
-
-    if (window.hallmarkSlots && Object.keys(slotUpdates).length) {
-      const filtered = {};
-      for (const [key, val] of Object.entries(slotUpdates)) {
-        const existing = document.querySelector(`[data-slot="${key}"] > img`);
-        if (!existing || existing.getAttribute('src') !== val.src) {
-          filtered[key] = val;
-        } else if (val.alt) {
-          existing.alt = val.alt;
-        }
-      }
-      if (Object.keys(filtered).length) window.hallmarkSlots(filtered);
     }
 
     syncMenuToggleLabel();
@@ -629,7 +640,55 @@
     applyLanguage(detectBrowserLang(portfolioData?.fallbackLang || 'en'), false);
   });
 
-  // 7. Hydrate from single bilingual JSON data file (data/portfolio.json)
+  // 7. Project image lightbox
+  const lightbox = document.getElementById('project-lightbox');
+  const lightboxImage = lightbox?.querySelector('.lightbox__image');
+  const lightboxTitle = lightbox?.querySelector('.lightbox__title');
+  const lightboxCaption = lightbox?.querySelector('.lightbox__caption');
+  const lightboxCloseButton = lightbox?.querySelector('[data-lightbox-close]');
+  let lastShot = null;
+
+  if (lightbox && lightboxImage && lightboxTitle && lightboxCaption && typeof lightbox.showModal === 'function') {
+    const openLightbox = (shot) => {
+      const img = shot.querySelector('img');
+      if (!img || lightbox.open) return;
+      lastShot = shot;
+      lightboxImage.src = img.currentSrc || img.src;
+      lightboxImage.alt = img.alt || '';
+      const title =
+        shot.closest('.case-card')?.querySelector('.case-card__title')?.textContent ||
+        shot.closest('.archive-lead')?.querySelector('.archive-lead__title')?.textContent ||
+        '';
+      lightboxTitle.textContent = title;
+      lightboxTitle.hidden = !title;
+      lightboxCaption.textContent = img.alt || '';
+      lightboxCaption.hidden = !img.alt;
+      lightbox.showModal();
+    };
+
+    document.addEventListener('click', (e) => {
+      const shot = e.target.closest?.('.project-shot');
+      if (!shot) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openLightbox(shot);
+    });
+
+    lightboxCloseButton?.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('close', () => {
+      if (lastShot) {
+        lastShot.focus({ preventScroll: true });
+        lastShot = null;
+      }
+      lightboxImage.removeAttribute('src');
+      lightboxImage.alt = '';
+    });
+  }
+
+  // 8. Hydrate from single bilingual JSON data file (data/portfolio.json)
   fetch('./data/portfolio.json')
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
