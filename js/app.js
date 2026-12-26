@@ -568,22 +568,6 @@
         );
       }
 
-      const indexEl = document.querySelector('[data-field="archive-index"]');
-      if (indexEl && cases.length) {
-        indexEl.replaceChildren(
-          ...cases.map((proj) => {
-            const asset = assets[proj.id] || {};
-            const item = createEl('li', 'archive-index__item');
-            const link = createEl('a', 'archive-index__link');
-            link.href = `#case-${proj.id}`;
-            link.append(createEl('span', 'archive-index__title', proj.title));
-            link.append(buildYearRange(asset, proj, t.ui));
-            item.append(link);
-            return item;
-          })
-        );
-      }
-
       const caseGrid = document.querySelector('[data-field="case-grid"]');
       if (caseGrid && cases.length) {
         const openIds = new Set(

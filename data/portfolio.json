@@ -55,6 +55,7 @@
         "kind": "redesign",
         "href": "https://github.com/andikapramudityaa/siwida",
         "docs": "https://github.com/andikapramudityaa/siwida/blob/main/docs/TECHNICAL.md",
+        "design": "https://design.penpot.app/?screen=workspace&file-id=f58314f6-2d68-802a-8009-2617f908ea7c",
         "stack": ["Laravel 13", "Blade", "Tailwind CSS v4", "Vite", "MariaDB", "Leaflet"],
         "image": {
           "src": "assets/images/projects/siwida-beranda.webp",
