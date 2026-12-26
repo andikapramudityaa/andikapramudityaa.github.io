@@ -92,7 +92,6 @@
         "profilesLabel": "Profil",
         "profilesValue": "GitHub & LinkedIn",
         "locationLabel": "Lokasi & ketersediaan",
-        "formerlyLabel": "Sebelumnya",
         "buildRecord": "Catatan proses",
         "phaseUnit": "tahap",
         "docsLink": "Catatan teknis",
@@ -169,7 +168,6 @@
           "title": "Ledgerly — Service & Invoicing",
           "role": "Full-stack",
           "kindLabel": "Dibangun ulang",
-          "formerly": "Service & Invoicing Management System",
           "summary": "Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, serta invoice final dalam PDF.",
           "imageAlt": "Halaman Invoices Ledgerly dengan ringkasan tagihan dan tabel status invoice",
           "record": [
@@ -185,7 +183,6 @@
           "title": "TeamWork — Team Task & Workflow",
           "role": "Full-stack",
           "kindLabel": "Dibangun ulang",
-          "formerly": "Team Task & Workflow Management System",
           "summary": "Ruang kerja tim yang dibangun ulang dengan akses undangan, proyek, dan papan Kanban lima tahap lengkap dengan tugas yang bisa diseret, penanggung jawab, tenggat, serta peran yang jelas.",
           "imageAlt": "Papan Kanban TeamWork dengan kolom Backlog, To Do, In progress, dan In review berisi kartu tugas",
           "record": [
@@ -243,7 +240,6 @@
         "profilesLabel": "Profiles",
         "profilesValue": "GitHub and LinkedIn",
         "locationLabel": "Location and availability",
-        "formerlyLabel": "Previously",
         "buildRecord": "Build record",
         "phaseUnit": "phases",
         "docsLink": "Technical notes",
@@ -320,7 +316,6 @@
           "title": "Ledgerly — Service & Invoicing",
           "role": "Full-stack",
           "kindLabel": "Rebuilt",
-          "formerly": "Service & Invoicing Management System",
           "summary": "Rebuilt from scratch as a calm invoicing workspace for service businesses: reusable customers and services, line-level tax, payments, and finalized PDF invoices.",
           "imageAlt": "Ledgerly Invoices page with outstanding summary cards and invoice status table",
           "record": [
@@ -336,7 +331,6 @@
           "title": "TeamWork — Team Task & Workflow",
           "role": "Full-stack",
           "kindLabel": "Rebuilt",
-          "formerly": "Team Task & Workflow Management System",
           "summary": "A team workspace rebuilt around invite-only access, projects, and a five-stage Kanban board with draggable tasks, assignees, due dates, and clear roles.",
           "imageAlt": "TeamWork Kanban board with Backlog, To Do, In progress, and In review columns holding task cards",
           "record": [

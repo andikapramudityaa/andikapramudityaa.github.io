@@ -336,13 +336,6 @@
 
     body.append(createEl('h3', 'case-card__title', proj.title));
 
-    if (proj.formerly) {
-      const formerly = createEl('p', 'case-card__formerly');
-      formerly.append(createEl('span', 'case-card__formerly-label', `${t.ui?.formerlyLabel || 'Previously'}:`));
-      formerly.append(document.createTextNode(` ${proj.formerly}`));
-      body.append(formerly);
-    }
-
     body.append(createEl('p', 'case-card__summary', proj.summary));
 
     if (Array.isArray(asset.stack) && asset.stack.length) {
