@@ -31,7 +31,8 @@ Minimal, fast-loading static portfolio website built for **Software Engineering*
     ├── document/
     │   └── CV.pdf               # Resume PDF linked from Hero and Contact
     └── images/
-        ├── my-pic.png           # Hero portrait cutout
+        ├── dark-pic.png         # Hero portrait cutout (dark mode)
+        ├── white-pic.png        # Hero portrait cutout (light mode)
         ├── rfr-sugar-price.png  # Lead project screenshot
         └── projects/            # Rebuild & redesign case screenshots (WebP)
 ```

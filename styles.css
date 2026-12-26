@@ -465,6 +465,8 @@ html:not(.js) .copy-btn__check {
 }
 
 .hero__media {
+  position: relative;
+  overflow: hidden;
   margin: 0;
   aspect-ratio: 5 / 4;
   width: 100%;
@@ -477,10 +479,36 @@ html:not(.js) .copy-btn__check {
 }
 
 .hero__media > img {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 52% 100%;
   transform: scale(1.28);
   transform-origin: 52% 100%;
+}
+
+.hero__portrait--light {
+  display: none;
+}
+
+html[data-mode="light"] .hero__portrait--dark {
+  display: none;
+}
+
+html[data-mode="light"] .hero__portrait--light {
+  display: block;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-mode]) .hero__portrait--dark {
+    display: none;
+  }
+  html:not([data-mode]) .hero__portrait--light {
+    display: block;
+  }
 }
 
 .hero__content {

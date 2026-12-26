@@ -5,7 +5,8 @@
     "resumeUrl": "assets/document/CV.pdf",
     "email": "andikapramudityaa@gmail.com",
     "portrait": {
-      "src": "assets/images/my-pic.png",
+      "dark": "assets/images/dark-pic.png",
+      "light": "assets/images/white-pic.png",
       "alt": "Foto Andika Pramuditya"
     },
     "socials": [

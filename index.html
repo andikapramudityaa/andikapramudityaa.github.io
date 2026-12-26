@@ -77,13 +77,26 @@
   <main>
     <section id="about" class="hero" tabindex="-1">
       <div class="container hero__grid">
-        <figure class="hero__media" data-slot="portrait" data-alt="Foto Andika Pramuditya">
+        <figure class="hero__media" data-portrait data-alt="Foto Andika Pramuditya">
           <img
-            src="assets/images/my-pic.png"
+            class="hero__portrait hero__portrait--dark"
+            src="assets/images/dark-pic.png"
             width="2336"
             height="1752"
             alt="Foto Andika Pramuditya"
             fetchpriority="high"
+            loading="lazy"
+            decoding="async"
+          >
+          <img
+            class="hero__portrait hero__portrait--light"
+            src="assets/images/white-pic.png"
+            width="1152"
+            height="864"
+            alt="Foto Andika Pramuditya"
+            fetchpriority="high"
+            loading="lazy"
+            decoding="async"
           >
         </figure>
 

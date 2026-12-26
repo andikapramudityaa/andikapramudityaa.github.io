@@ -491,11 +491,18 @@
       setText('[data-field-text="email-label"]', t.profile.emailLabel);
       setText('[data-field="email-text"]', shared.email);
       if (copyBtn && shared.email) copyBtn.dataset.email = shared.email;
-      if (shared.portrait?.src) {
-        slotUpdates.portrait = {
-          src: shared.portrait.src,
-          alt: t.profile.portraitAlt || shared.portrait.alt || ''
-        };
+      if (shared.portrait) {
+        const darkPortrait = document.querySelector('.hero__portrait--dark');
+        const lightPortrait = document.querySelector('.hero__portrait--light');
+        if (darkPortrait && shared.portrait.dark && darkPortrait.getAttribute('src') !== shared.portrait.dark) {
+          darkPortrait.src = shared.portrait.dark;
+        }
+        if (lightPortrait && shared.portrait.light && lightPortrait.getAttribute('src') !== shared.portrait.light) {
+          lightPortrait.src = shared.portrait.light;
+        }
+        [darkPortrait, lightPortrait].forEach((img) => {
+          if (img && t.profile.portraitAlt) img.alt = t.profile.portraitAlt;
+        });
       }
     }
 
