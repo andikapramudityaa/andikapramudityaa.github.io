@@ -31,8 +31,8 @@
         "stack": ["Next.js 16", "React 19", "SQLite", "Drizzle ORM", "React-PDF", "Podman"],
         "image": {
           "src": "assets/images/projects/ledgerly-invoices.webp",
-          "width": 1200,
-          "height": 800
+          "width": 1440,
+          "height": 960
         }
       },
       "ARC-04": {
@@ -45,8 +45,8 @@
         "stack": ["Next.js 16", "React 19", "Auth.js v5", "SQLite", "Drizzle ORM", "dnd-kit"],
         "image": {
           "src": "assets/images/projects/teamwork-board.webp",
-          "width": 1200,
-          "height": 800
+          "width": 1440,
+          "height": 960
         }
       },
       "ARC-05": {
@@ -59,8 +59,8 @@
         "stack": ["Laravel 13", "Blade", "Tailwind CSS v4", "Vite", "MariaDB", "Leaflet"],
         "image": {
           "src": "assets/images/projects/siwida-beranda.webp",
-          "width": 1200,
-          "height": 800
+          "width": 1440,
+          "height": 960
         }
       }
     }
@@ -170,7 +170,7 @@
           "role": "Full-stack",
           "kindLabel": "Dibangun ulang",
           "summary": "Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, serta invoice final dalam PDF.",
-          "imageAlt": "Halaman Invoices Ledgerly dengan ringkasan tagihan dan tabel status invoice",
+          "imageAlt": "Tampilan split diagonal halaman Invoices Ledgerly dalam mode gelap dan terang dengan ringkasan tagihan serta tabel status invoice",
           "record": [
             { "title": "Fondasi desain di Penpot", "detail": "Token light/dark, komponen, dan layar desktop maupun mobile dirancang lebih dulu sebelum UI dibangun." },
             { "title": "Aturan domain lebih dulu", "detail": "Pelanggan, layanan, invoice, pembayaran, dan pengaturan dimodelkan di SQLite dengan Drizzle, nilai tersimpan dalam sen, dan pajak per baris." },
@@ -185,7 +185,7 @@
           "role": "Full-stack",
           "kindLabel": "Dibangun ulang",
           "summary": "Ruang kerja tim yang dibangun ulang dengan akses undangan, proyek, dan papan Kanban lima tahap lengkap dengan tugas yang bisa diseret, penanggung jawab, tenggat, serta peran yang jelas.",
-          "imageAlt": "Papan Kanban TeamWork dengan kolom Backlog, To Do, In progress, dan In review berisi kartu tugas",
+          "imageAlt": "Tampilan split diagonal papan Kanban TeamWork dalam mode gelap dan terang dengan kolom Backlog, To Do, In progress, dan In review berisi kartu tugas",
           "record": [
             { "title": "Rencana dan desain lebih dulu", "detail": "Cakupan dan kriteria penerimaan disusun per fase, lalu bahasa visual dibangun di Penpot — 28 layar light/dark untuk desktop dan mobile." },
             { "title": "Fondasi dan runtime", "detail": "Next.js 16 dengan Auth.js, Drizzle/SQLite, Podman Compose, dan health check disiapkan sebagai fondasi." },
@@ -200,7 +200,7 @@
           "role": "Laravel",
           "kindLabel": "Didesain ulang",
           "summary": "Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial untuk menjelajah destinasi di 11 desa dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.",
-          "imageAlt": "Beranda Siwida dengan hero hijau tua bertuliskan Temukan sisi lain Leuwiliang dan kartu destinasi",
+          "imageAlt": "Tampilan split diagonal beranda Siwida dalam mode gelap dan terang dengan hero Temukan sisi lain Leuwiliang serta kartu destinasi",
           "record": [
             { "title": "Data demo untuk mendesain", "detail": "Seeder menyiapkan 11 desa, 30 destinasi, 12 pengguna, 20 permintaan, dan ilustrasi SVG agar setiap layar dirancang dengan konten nyata." },
             { "title": "Bahasa visual baru", "detail": "Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, serta peta Leaflet." },
@@ -319,7 +319,7 @@
           "role": "Full-stack",
           "kindLabel": "Rebuilt",
           "summary": "Rebuilt from scratch as a calm invoicing workspace for service businesses: reusable customers and services, line-level tax, payments, and finalized PDF invoices.",
-          "imageAlt": "Ledgerly Invoices page with outstanding summary cards and invoice status table",
+          "imageAlt": "Diagonal split view of the Ledgerly Invoices page in dark and light themes with summary cards and invoice status table",
           "record": [
             { "title": "Design foundation in Penpot", "detail": "Light/dark tokens, components, and desktop and mobile screens were designed before the UI was built." },
             { "title": "Domain rules first", "detail": "Customers, services, invoices, payments, and settings were modelled in SQLite with Drizzle, integer cents, and line-level tax." },
@@ -334,7 +334,7 @@
           "role": "Full-stack",
           "kindLabel": "Rebuilt",
           "summary": "A team workspace rebuilt around invite-only access, projects, and a five-stage Kanban board with draggable tasks, assignees, due dates, and clear roles.",
-          "imageAlt": "TeamWork Kanban board with Backlog, To Do, In progress, and In review columns holding task cards",
+          "imageAlt": "Diagonal split view of the TeamWork Kanban board in dark and light themes with Backlog, To Do, In progress, and In review columns holding task cards",
           "record": [
             { "title": "Plan and design first", "detail": "Scope and acceptance criteria were defined per phase, then the visual language was built in Penpot — 28 light/dark screens for desktop and mobile." },
             { "title": "Foundation and runtime", "detail": "Next.js 16 with Auth.js, Drizzle/SQLite, Podman Compose, and health checks formed the base." },
@@ -349,7 +349,7 @@
           "role": "Laravel",
           "kindLabel": "Redesigned",
           "summary": "A redesign of the tourism information portal for every village in Kecamatan Leuwiliang, Bogor Regency: a warm, editorial public site for discovering destinations across 11 villages and submitting suggestions, plus an admin workspace for tourism data and accounts.",
-          "imageAlt": "Siwida homepage with a dark green hero reading Temukan sisi lain Leuwiliang and destination cards",
+          "imageAlt": "Diagonal split view of the Siwida homepage in dark and light themes with the Temukan sisi lain Leuwiliang hero and destination cards",
           "record": [
             { "title": "Demo data to design against", "detail": "Seeders provide 11 villages, 30 destinations, 12 users, 20 requests, and SVG illustrations so every screen could be designed with real content." },
             { "title": "A new visual language", "detail": "The interface was rebuilt with Tailwind CSS v4, Lucide icons, Fraunces and Plus Jakarta Sans, a cream-and-forest palette, and Leaflet maps." },
