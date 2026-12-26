@@ -395,7 +395,6 @@
     const links = createEl('div', 'case-card__links');
     if (asset.href) links.append(createExternalLink(asset.href, t.ui?.repoLink || 'View repository'));
     if (asset.docs) links.append(createExternalLink(asset.docs, t.ui?.docsLink || 'Technical notes'));
-    if (asset.design) links.append(createExternalLink(asset.design, t.ui?.designLink || 'Design file'));
     if (links.childElementCount) body.append(links);
 
     card.append(figure, body);
