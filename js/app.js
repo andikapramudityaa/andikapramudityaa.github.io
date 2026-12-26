@@ -293,15 +293,19 @@
   const expandIconSvg =
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>';
 
+  const setExternalLinkLabel = (link, label) => {
+    link.replaceChildren(document.createTextNode(`${label} `));
+    const arrow = createEl('span', null, '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    link.append(arrow);
+  };
+
   const createExternalLink = (href, label) => {
     const link = createEl('a', 'archive-link');
     link.href = href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.append(document.createTextNode(`${label} `));
-    const arrow = createEl('span', null, '↗');
-    arrow.setAttribute('aria-hidden', 'true');
-    link.append(arrow);
+    setExternalLinkLabel(link, label);
     return link;
   };
 
@@ -536,7 +540,7 @@
         if (leadLink) {
           if (leadAsset.href) {
             leadLink.href = leadAsset.href;
-            leadLink.textContent = t.ui?.repoLink || 'Lihat repositori';
+            setExternalLinkLabel(leadLink, t.ui?.repoLink || 'Lihat repositori');
             leadLink.hidden = false;
           } else {
             leadLink.hidden = true;
@@ -579,7 +583,7 @@
               link.href = asset.href;
               link.target = '_blank';
               link.rel = 'noopener noreferrer';
-              link.textContent = t.ui?.repoLink || 'Lihat repositori';
+              setExternalLinkLabel(link, t.ui?.repoLink || 'Lihat repositori');
               li.append(link);
             }
             return li;

@@ -158,7 +158,7 @@
           "title": "Sistem Prediksi Harga Gula Pasir",
           "role": "Django & ML",
           "summary": "Aplikasi web Django dan Random Forest untuk memprediksi harga gula lokal dan premium per provinsi, lengkap dengan dashboard admin untuk retrain dataset serta evaluasi RMSE dan MAPE.",
-          "imageAlt": "Tampilan beranda Sistem Prediksi Harga Gula Pasir dengan ringkasan metrik dan grafik per provinsi"
+          "imageAlt": "Tampilan split diagonal beranda Sistem Prediksi Harga Gula Pasir dalam mode gelap dan terang dengan ringkasan metrik dan grafik per provinsi"
         },
         {
           "id": "ARC-02",
@@ -309,7 +309,7 @@
           "title": "Sistem Prediksi Harga Gula Pasir",
           "role": "Django and ML",
           "summary": "Django and Random Forest web app forecasting local and premium sugar prices by province, with an admin dashboard for dataset retraining and RMSE/MAPE evaluation.",
-          "imageAlt": "Homepage of Sistem Prediksi Harga Gula Pasir showing forecast metrics and province chart"
+          "imageAlt": "Diagonal split view of the Sistem Prediksi Harga Gula Pasir homepage in dark and light themes with forecast metrics and province chart"
         },
         {
           "id": "ARC-02",
