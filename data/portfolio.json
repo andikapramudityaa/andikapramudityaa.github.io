@@ -21,11 +21,43 @@
         }
       },
       "ARC-02": { "year": "2025" },
-      "ARC-03": { "year": "2024" },
-      "ARC-04": { "year": "2024" },
+      "ARC-03": {
+        "year": "2026",
+        "kind": "rebuild",
+        "href": "https://github.com/andikapramudityaa/Service-Invoicing",
+        "docs": "https://github.com/andikapramudityaa/Service-Invoicing/blob/main/TECHNICAL.md",
+        "design": "https://design.penpot.app/?screen=workspace&team-id=fd558256-f8c8-8184-8008-c106854a5dd3&file-id=f58314f6-2d68-802a-8009-244e9958e5aa&page-id=f58314f6-2d68-802a-8009-244e9958e5ab",
+        "stack": ["Next.js 16", "React 19", "SQLite", "Drizzle ORM", "React-PDF", "Podman"],
+        "image": {
+          "src": "assets/images/projects/ledgerly-invoices.webp",
+          "width": 1200,
+          "height": 800
+        }
+      },
+      "ARC-04": {
+        "year": "2026",
+        "kind": "rebuild",
+        "href": "https://github.com/andikapramudityaa/Team-Task-Workflow",
+        "docs": "https://github.com/andikapramudityaa/Team-Task-Workflow/blob/main/docs/TECHNICAL.md",
+        "design": "https://design.penpot.app/?screen=workspace&file-id=e7772416-37f3-8062-8009-24ce459558a9",
+        "stack": ["Next.js 16", "React 19", "Auth.js v5", "SQLite", "Drizzle ORM", "dnd-kit"],
+        "image": {
+          "src": "assets/images/projects/teamwork-board.webp",
+          "width": 1200,
+          "height": 800
+        }
+      },
       "ARC-05": {
-        "year": "2022",
-        "href": "https://github.com/andikapramudityaa/siwida"
+        "year": "2026",
+        "kind": "redesign",
+        "href": "https://github.com/andikapramudityaa/siwida",
+        "docs": "https://github.com/andikapramudityaa/siwida/blob/main/docs/TECHNICAL.md",
+        "stack": ["Laravel 13", "Blade", "Tailwind CSS v4", "Vite", "MariaDB", "Leaflet"],
+        "image": {
+          "src": "assets/images/projects/siwida-beranda.webp",
+          "width": 1200,
+          "height": 800
+        }
       }
     }
   },
@@ -56,6 +88,11 @@
         "profilesLabel": "Profil",
         "profilesValue": "GitHub & LinkedIn",
         "locationLabel": "Lokasi & ketersediaan",
+        "formerlyLabel": "Sebelumnya",
+        "buildRecord": "Catatan proses",
+        "phaseUnit": "tahap",
+        "docsLink": "Catatan teknis",
+        "designLink": "File desain",
         "footerLine": "Portofolio Software Engineering, IT Support, dan System Administration."
       },
       "profile": {
@@ -71,7 +108,9 @@
         "workHeading": "Software Engineering, IT Support, dan IT Administration",
         "workLead": "Pilih bidang untuk melihat fokus tanggung jawab operasional secara langsung.",
         "archiveHeading": "Arsip sistem dan proyek",
-        "archiveLead": "Pilihan proyek full-stack, prediksi data, dan sistem operasional internal."
+        "archiveLead": "Pilihan proyek full-stack, prediksi data, dan sistem operasional internal.",
+        "caseHeading": "Catatan rebuild dan redesign",
+        "caseLead": "Tiga sistem yang dibangun ulang atau didesain ulang pada 2026 — lengkap dengan keputusan desain dan langkah pengerjaannya."
       },
       "disciplines": [
         {
@@ -121,21 +160,50 @@
         },
         {
           "id": "ARC-03",
-          "title": "Service & Invoicing Management System",
-          "role": "Software Engineering",
-          "summary": "Aplikasi operasional untuk tracking client dan layanan, kalkulasi biaya itemized secara dinamis, serta export invoice PDF otomatis."
+          "title": "Ledgerly — Service & Invoicing",
+          "role": "Full-stack",
+          "kindLabel": "Dibangun ulang",
+          "formerly": "Service & Invoicing Management System",
+          "summary": "Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, serta invoice final dalam PDF.",
+          "imageAlt": "Halaman Invoices Ledgerly dengan ringkasan tagihan dan tabel status invoice",
+          "record": [
+            { "title": "Fondasi desain di Penpot", "detail": "Token light/dark, komponen, dan layar desktop maupun mobile dirancang lebih dulu sebelum UI dibangun." },
+            { "title": "Aturan domain lebih dulu", "detail": "Pelanggan, layanan, invoice, pembayaran, dan pengaturan dimodelkan di SQLite dengan Drizzle, nilai tersimpan dalam sen, dan pajak per baris." },
+            { "title": "Siklus hidup invoice", "detail": "Draft, final bernomor dan terkunci, hingga void; status pembayaran dan overdue dihitung dari saldo, dan PDF dibuat dari snapshot final." },
+            { "title": "Iterasi UI", "detail": "Sidebar dapat diciutkan, tabel dapat diurutkan dan diatur lebarnya mulai 768px, plus alur arsip, pulihkan, dan dialog khusus." },
+            { "title": "Hardening dan runtime", "detail": "Unit test, uji invariant database, smoke test Playwright, serta image Podman dengan health check dan catatan backup." }
+          ]
         },
         {
           "id": "ARC-04",
-          "title": "Team Task & Workflow Management System",
-          "role": "Software Engineering",
-          "summary": "Aplikasi workflow kolaboratif dengan papan Kanban interaktif, assignment tugas karyawan, serta visibilitas progres tim."
+          "title": "TeamWork — Team Task & Workflow",
+          "role": "Full-stack",
+          "kindLabel": "Dibangun ulang",
+          "formerly": "Team Task & Workflow Management System",
+          "summary": "Ruang kerja tim yang dibangun ulang dengan akses undangan, proyek, dan papan Kanban lima tahap lengkap dengan tugas yang bisa diseret, penanggung jawab, tenggat, serta peran yang jelas.",
+          "imageAlt": "Papan Kanban TeamWork dengan kolom Backlog, To Do, In progress, dan In review berisi kartu tugas",
+          "record": [
+            { "title": "Rencana dan desain lebih dulu", "detail": "Cakupan dan kriteria penerimaan disusun per fase, lalu bahasa visual dibangun di Penpot — 28 layar light/dark untuk desktop dan mobile." },
+            { "title": "Fondasi dan runtime", "detail": "Next.js 16 dengan Auth.js, Drizzle/SQLite, Podman Compose, dan health check disiapkan sebagai fondasi." },
+            { "title": "Workspace dan akses", "detail": "Setup awal, sign-in, peran owner/member, dan tautan undangan sekali pakai dibangun." },
+            { "title": "Papan dan tugas", "detail": "Proyek, lima tahap workflow, drag-and-drop optimistis, modal tugas, dropdown dan date picker kustom, serta navigasi mobile." },
+            { "title": "Hardening dan aksesibilitas", "detail": "18 unit test dan migrasi, alur Playwright, pemindaian axe, scrollbar kustom, serta loading dan error state per rute." }
+          ]
         },
         {
           "id": "ARC-05",
-          "title": "Sistem Wisata Desa (Siwida)",
+          "title": "Siwida — Sistem Informasi Wisata Desa",
           "role": "Laravel",
-          "summary": "Portal informasi berbasis Laravel untuk destinasi wisata desa di Kecamatan Leuwiliang dengan database terstruktur dan public storage media."
+          "kindLabel": "Didesain ulang",
+          "summary": "Desain ulang portal wisata Desa Leuwiliang: situs publik bernuansa editorial untuk menjelajah destinasi dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.",
+          "imageAlt": "Beranda Siwida dengan hero hijau tua bertuliskan Temukan sisi lain Leuwiliang dan kartu destinasi",
+          "record": [
+            { "title": "Data demo untuk mendesain", "detail": "Seeder menyiapkan 11 desa, 30 destinasi, 12 pengguna, 20 permintaan, dan ilustrasi SVG agar setiap layar dirancang dengan konten nyata." },
+            { "title": "Bahasa visual baru", "detail": "Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, serta peta Leaflet." },
+            { "title": "Publik dan usulan warga", "detail": "Hero beranda, filter destinasi per desa, halaman detail, dan formulir usulan wisata dirapikan untuk navigasi mobile-first." },
+            { "title": "Panel admin", "detail": "Pengelolaan destinasi, peninjauan permintaan, dan manajemen akun didesain ulang dengan sidebar setinggi halaman dan tabel yang lebih jelas." },
+            { "title": "Mobile dan dokumentasi", "detail": "Navigasi pil di bagian bawah untuk mobile, tangkapan layar README diperbarui, dan catatan teknis dipisah ke docs/TECHNICAL.md." }
+          ]
         }
       ],
       "contact": {
@@ -169,6 +237,11 @@
         "profilesLabel": "Profiles",
         "profilesValue": "GitHub and LinkedIn",
         "locationLabel": "Location and availability",
+        "formerlyLabel": "Previously",
+        "buildRecord": "Build record",
+        "phaseUnit": "phases",
+        "docsLink": "Technical notes",
+        "designLink": "Design file",
         "footerLine": "Software engineering, IT support, and systems administration portfolio."
       },
       "profile": {
@@ -184,7 +257,9 @@
         "workHeading": "Engineering, support, and administration",
         "workLead": "Select a discipline to review hands-on operational responsibilities.",
         "archiveHeading": "Systems and tooling archive",
-        "archiveLead": "Selected full-stack, forecasting, and internal operations systems."
+        "archiveLead": "Selected full-stack, forecasting, and internal operations systems.",
+        "caseHeading": "Rebuild and redesign record",
+        "caseLead": "Three systems rebuilt or redesigned in 2026 — with the design decisions and delivery steps behind each one."
       },
       "disciplines": [
         {
@@ -234,21 +309,50 @@
         },
         {
           "id": "ARC-03",
-          "title": "Service & Invoicing Management System",
-          "role": "Software engineering",
-          "summary": "Operations tool for client and service tracking, dynamic itemized cost calculations, and automated PDF invoice export."
+          "title": "Ledgerly — Service & Invoicing",
+          "role": "Full-stack",
+          "kindLabel": "Rebuilt",
+          "formerly": "Service & Invoicing Management System",
+          "summary": "Rebuilt from scratch as a calm invoicing workspace for service businesses: reusable customers and services, line-level tax, payments, and finalized PDF invoices.",
+          "imageAlt": "Ledgerly Invoices page with outstanding summary cards and invoice status table",
+          "record": [
+            { "title": "Design foundation in Penpot", "detail": "Light/dark tokens, components, and desktop and mobile screens were designed before the UI was built." },
+            { "title": "Domain rules first", "detail": "Customers, services, invoices, payments, and settings were modelled in SQLite with Drizzle, integer cents, and line-level tax." },
+            { "title": "Invoice lifecycle", "detail": "Draft, numbered and locked finalized, and void states; payment status and overdue are derived from the balance, and PDFs render from a finalized snapshot." },
+            { "title": "UI iteration", "detail": "Collapsible sidebar, sortable and resizable tables from 768px, plus archive, restore, and custom dialog flows." },
+            { "title": "Hardening and runtime", "detail": "Unit tests, database invariant tests, Playwright smoke tests, and a Podman image with health checks and backup notes." }
+          ]
         },
         {
           "id": "ARC-04",
-          "title": "Team Task & Workflow Management System",
-          "role": "Software engineering",
-          "summary": "Collaborative workflow application with an interactive Kanban board, employee task assignments, and team progress visibility."
+          "title": "TeamWork — Team Task & Workflow",
+          "role": "Full-stack",
+          "kindLabel": "Rebuilt",
+          "formerly": "Team Task & Workflow Management System",
+          "summary": "A team workspace rebuilt around invite-only access, projects, and a five-stage Kanban board with draggable tasks, assignees, due dates, and clear roles.",
+          "imageAlt": "TeamWork Kanban board with Backlog, To Do, In progress, and In review columns holding task cards",
+          "record": [
+            { "title": "Plan and design first", "detail": "Scope and acceptance criteria were defined per phase, then the visual language was built in Penpot — 28 light/dark screens for desktop and mobile." },
+            { "title": "Foundation and runtime", "detail": "Next.js 16 with Auth.js, Drizzle/SQLite, Podman Compose, and health checks formed the base." },
+            { "title": "Workspace and access", "detail": "First-run setup, sign-in, owner/member roles, and single-use invite links were built." },
+            { "title": "Board and tasks", "detail": "Projects, five workflow stages, optimistic drag-and-drop, task modal, custom selects and date picker, and mobile navigation." },
+            { "title": "Hardening and accessibility", "detail": "18 unit and migration tests, Playwright flows, axe scans, custom scrollbars, and per-route loading and error states." }
+          ]
         },
         {
           "id": "ARC-05",
-          "title": "Sistem Wisata Desa (Siwida)",
+          "title": "Siwida — Sistem Informasi Wisata Desa",
           "role": "Laravel",
-          "summary": "Laravel information portal presenting village tourism destinations across Kecamatan Leuwiliang with seeded database records and public media storage."
+          "kindLabel": "Redesigned",
+          "summary": "A redesign of the Leuwiliang village tourism portal: a warm, editorial public site for discovering destinations and submitting suggestions, plus an admin workspace for tourism data and accounts.",
+          "imageAlt": "Siwida homepage with a dark green hero reading Temukan sisi lain Leuwiliang and destination cards",
+          "record": [
+            { "title": "Demo data to design against", "detail": "Seeders provide 11 villages, 30 destinations, 12 users, 20 requests, and SVG illustrations so every screen could be designed with real content." },
+            { "title": "A new visual language", "detail": "The interface was rebuilt with Tailwind CSS v4, Lucide icons, Fraunces and Plus Jakarta Sans, a cream-and-forest palette, and Leaflet maps." },
+            { "title": "Public discovery and submissions", "detail": "The home hero, destination filters by village, detail pages, and resident suggestion form were reworked for mobile-first browsing." },
+            { "title": "Admin workspace", "detail": "Destination management, request review, and account management were redesigned with a full-height sidebar and clearer tables." },
+            { "title": "Mobile and documentation", "detail": "Bottom pill navigation for mobile, refreshed README screenshots, and technical notes split into docs/TECHNICAL.md." }
+          ]
         }
       ],
       "contact": {

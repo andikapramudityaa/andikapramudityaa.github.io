@@ -275,6 +275,100 @@
   }
 
   // 6. Language renderer + EN / ID toggle
+  const createEl = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  const createExternalLink = (href, label) => {
+    const link = createEl('a', 'archive-link');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.append(document.createTextNode(`${label} `));
+    const arrow = createEl('span', null, '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    link.append(arrow);
+    return link;
+  };
+
+  const buildCaseCard = (proj, asset, t, isOpen) => {
+    const card = createEl('article', `case-card case-card--${asset.kind || 'case'}`);
+    card.dataset.caseId = proj.id;
+
+    const figure = createEl('figure', 'case-card__media');
+    if (asset.image?.src) {
+      const img = document.createElement('img');
+      img.src = asset.image.src;
+      if (asset.image.width) img.width = asset.image.width;
+      if (asset.image.height) img.height = asset.image.height;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = proj.imageAlt || proj.title || '';
+      figure.append(img);
+    }
+
+    const body = createEl('div', 'case-card__body');
+    const meta = createEl('p', 'case-card__meta');
+    if (proj.kindLabel) meta.append(createEl('span', 'case-card__kind', proj.kindLabel));
+    const year = asset.year || proj.year;
+    if (year) meta.append(createEl('span', 'measured', year));
+    body.append(meta);
+
+    body.append(createEl('h3', 'case-card__title', proj.title));
+
+    if (proj.formerly) {
+      const formerly = createEl('p', 'case-card__formerly');
+      formerly.append(createEl('span', 'case-card__formerly-label', `${t.ui?.formerlyLabel || 'Previously'}:`));
+      formerly.append(document.createTextNode(` ${proj.formerly}`));
+      body.append(formerly);
+    }
+
+    body.append(createEl('p', 'case-card__summary', proj.summary));
+
+    if (Array.isArray(asset.stack) && asset.stack.length) {
+      body.append(createEl('p', 'case-card__stack', asset.stack.join(' · ')));
+    }
+
+    if (Array.isArray(proj.record) && proj.record.length) {
+      const details = document.createElement('details');
+      details.className = 'build-record';
+      details.open = Boolean(isOpen);
+
+      const summary = createEl('summary', 'build-record__summary');
+      summary.append(createEl('span', 'build-record__label', t.ui?.buildRecord || 'Build record'));
+      summary.append(
+        createEl('span', 'build-record__count', `${proj.record.length} ${t.ui?.phaseUnit || 'phases'}`)
+      );
+      details.append(summary);
+
+      const list = createEl('ol', 'build-record__list');
+      proj.record.forEach((step, index) => {
+        const item = createEl('li', 'build-record__step');
+        const num = createEl('span', 'build-record__num', String(index + 1).padStart(2, '0'));
+        num.setAttribute('aria-hidden', 'true');
+        const copy = createEl('div', 'build-record__copy');
+        copy.append(createEl('h4', 'build-record__title', step.title || ''));
+        copy.append(createEl('p', 'build-record__detail', step.detail || ''));
+        item.append(num, copy);
+        list.append(item);
+      });
+      details.append(list);
+      body.append(details);
+    }
+
+    const links = createEl('div', 'case-card__links');
+    if (asset.href) links.append(createExternalLink(asset.href, t.ui?.repoLink || 'View repository'));
+    if (asset.docs) links.append(createExternalLink(asset.docs, t.ui?.docsLink || 'Technical notes'));
+    if (asset.design) links.append(createExternalLink(asset.design, t.ui?.designLink || 'Design file'));
+    if (links.childElementCount) body.append(links);
+
+    card.append(figure, body);
+    return card;
+  };
+
   const langToggle = document.getElementById('lang-toggle');
   const langCodeEl = langToggle?.querySelector('.lang-toggle__code');
   if (langCodeEl) {
@@ -360,6 +454,8 @@
       setText('[data-field="work-lead"]', t.sections.workLead);
       setText('[data-field="archive-heading"]', t.sections.archiveHeading);
       setText('[data-field="archive-lead"]', t.sections.archiveLead);
+      setText('[data-field="case-heading"]', t.sections.caseHeading);
+      setText('[data-field="case-lead"]', t.sections.caseLead);
     }
 
     if (Array.isArray(t.disciplines)) {
@@ -390,7 +486,11 @@
 
     if (Array.isArray(t.projects) && t.projects.length) {
       const assets = shared.projectAssets || {};
-      const [lead, ...rest] = t.projects;
+      const isCase = (proj) => Array.isArray(proj.record) && proj.record.length > 0;
+      const lead = t.projects.find((proj) => proj.id === 'ARC-01') || t.projects[0];
+      const cases = t.projects.filter(isCase);
+      const rows = t.projects.filter((proj) => proj !== lead && !isCase(proj));
+
       if (lead) {
         const leadAsset = assets[lead.id] || {};
         setText('[data-field="archive-lead-role"]', lead.role);
@@ -414,10 +514,11 @@
           };
         }
       }
+
       const rowsEl = document.querySelector('[data-field="archive-rows"]');
-      if (rowsEl && rest.length) {
+      if (rowsEl) {
         rowsEl.replaceChildren(
-          ...rest.map((proj) => {
+          ...rows.map((proj) => {
             const asset = assets[proj.id] || {};
             const li = document.createElement('li');
             li.className = 'archive-row';
@@ -447,6 +548,18 @@
             }
             return li;
           })
+        );
+      }
+
+      const caseGrid = document.querySelector('[data-field="case-grid"]');
+      if (caseGrid && cases.length) {
+        const openIds = new Set(
+          Array.from(caseGrid.querySelectorAll('details[open]')).map(
+            (details) => details.closest('[data-case-id]')?.dataset.caseId
+          )
+        );
+        caseGrid.replaceChildren(
+          ...cases.map((proj) => buildCaseCard(proj, assets[proj.id] || {}, t, openIds.has(proj.id)))
         );
       }
     }

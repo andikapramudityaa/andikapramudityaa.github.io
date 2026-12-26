@@ -268,6 +268,224 @@
             </li>
           </ul>
         </div>
+
+        <div class="case-head" data-reveal style="--i: 2">
+          <p class="case-head__eyebrow" data-field="case-heading">Catatan rebuild dan redesign</p>
+          <p class="case-head__lead" data-field="case-lead">Tiga sistem yang dibangun ulang atau didesain ulang pada 2026 — lengkap dengan keputusan desain dan langkah pengerjaannya.</p>
+        </div>
+
+        <div class="case-grid" data-field="case-grid" data-reveal style="--i: 3">
+          <article class="case-card case-card--rebuild" data-case-id="ARC-03">
+            <figure class="case-card__media">
+              <img
+                src="assets/images/projects/ledgerly-invoices.webp"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                alt="Halaman Invoices Ledgerly dengan ringkasan tagihan dan tabel status invoice"
+              >
+            </figure>
+            <div class="case-card__body">
+              <p class="case-card__meta">
+                <span class="case-card__kind">Dibangun ulang</span>
+                <span class="measured">2026</span>
+              </p>
+              <h3 class="case-card__title">Ledgerly — Service &amp; Invoicing</h3>
+              <p class="case-card__formerly"><span class="case-card__formerly-label">Sebelumnya:</span> Service &amp; Invoicing Management System</p>
+              <p class="case-card__summary">Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, serta invoice final dalam PDF.</p>
+              <p class="case-card__stack">Next.js 16 · React 19 · SQLite · Drizzle ORM · React-PDF · Podman</p>
+              <details class="build-record">
+                <summary class="build-record__summary">
+                  <span class="build-record__label">Catatan proses</span>
+                  <span class="build-record__count">5 tahap</span>
+                </summary>
+                <ol class="build-record__list">
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">01</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Fondasi desain di Penpot</h4>
+                      <p class="build-record__detail">Token light/dark, komponen, dan layar desktop maupun mobile dirancang lebih dulu sebelum UI dibangun.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">02</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Aturan domain lebih dulu</h4>
+                      <p class="build-record__detail">Pelanggan, layanan, invoice, pembayaran, dan pengaturan dimodelkan di SQLite dengan Drizzle, nilai tersimpan dalam sen, dan pajak per baris.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">03</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Siklus hidup invoice</h4>
+                      <p class="build-record__detail">Draft, final bernomor dan terkunci, hingga void; status pembayaran dan overdue dihitung dari saldo, dan PDF dibuat dari snapshot final.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">04</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Iterasi UI</h4>
+                      <p class="build-record__detail">Sidebar dapat diciutkan, tabel dapat diurutkan dan diatur lebarnya mulai 768px, plus alur arsip, pulihkan, dan dialog khusus.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">05</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Hardening dan runtime</h4>
+                      <p class="build-record__detail">Unit test, uji invariant database, smoke test Playwright, serta image Podman dengan health check dan catatan backup.</p>
+                    </div>
+                  </li>
+                </ol>
+              </details>
+              <div class="case-card__links">
+                <a class="archive-link" href="https://github.com/andikapramudityaa/Service-Invoicing" target="_blank" rel="noopener noreferrer">Lihat repository <span aria-hidden="true">↗</span></a>
+                <a class="archive-link" href="https://github.com/andikapramudityaa/Service-Invoicing/blob/main/TECHNICAL.md" target="_blank" rel="noopener noreferrer">Catatan teknis <span aria-hidden="true">↗</span></a>
+                <a class="archive-link" href="https://design.penpot.app/?screen=workspace&amp;team-id=fd558256-f8c8-8184-8008-c106854a5dd3&amp;file-id=f58314f6-2d68-802a-8009-244e9958e5aa&amp;page-id=f58314f6-2d68-802a-8009-244e9958e5ab" target="_blank" rel="noopener noreferrer">File desain <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card case-card--rebuild" data-case-id="ARC-04">
+            <figure class="case-card__media">
+              <img
+                src="assets/images/projects/teamwork-board.webp"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                alt="Papan Kanban TeamWork dengan kolom Backlog, To Do, In progress, dan In review berisi kartu tugas"
+              >
+            </figure>
+            <div class="case-card__body">
+              <p class="case-card__meta">
+                <span class="case-card__kind">Dibangun ulang</span>
+                <span class="measured">2026</span>
+              </p>
+              <h3 class="case-card__title">TeamWork — Team Task &amp; Workflow</h3>
+              <p class="case-card__formerly"><span class="case-card__formerly-label">Sebelumnya:</span> Team Task &amp; Workflow Management System</p>
+              <p class="case-card__summary">Ruang kerja tim yang dibangun ulang dengan akses undangan, proyek, dan papan Kanban lima tahap lengkap dengan tugas yang bisa diseret, penanggung jawab, tenggat, serta peran yang jelas.</p>
+              <p class="case-card__stack">Next.js 16 · React 19 · Auth.js v5 · SQLite · Drizzle ORM · dnd-kit</p>
+              <details class="build-record">
+                <summary class="build-record__summary">
+                  <span class="build-record__label">Catatan proses</span>
+                  <span class="build-record__count">5 tahap</span>
+                </summary>
+                <ol class="build-record__list">
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">01</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Rencana dan desain lebih dulu</h4>
+                      <p class="build-record__detail">Cakupan dan kriteria penerimaan disusun per fase, lalu bahasa visual dibangun di Penpot — 28 layar light/dark untuk desktop dan mobile.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">02</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Fondasi dan runtime</h4>
+                      <p class="build-record__detail">Next.js 16 dengan Auth.js, Drizzle/SQLite, Podman Compose, dan health check disiapkan sebagai fondasi.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">03</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Workspace dan akses</h4>
+                      <p class="build-record__detail">Setup awal, sign-in, peran owner/member, dan tautan undangan sekali pakai dibangun.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">04</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Papan dan tugas</h4>
+                      <p class="build-record__detail">Proyek, lima tahap workflow, drag-and-drop optimistis, modal tugas, dropdown dan date picker kustom, serta navigasi mobile.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">05</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Hardening dan aksesibilitas</h4>
+                      <p class="build-record__detail">18 unit test dan migrasi, alur Playwright, pemindaian axe, scrollbar kustom, serta loading dan error state per rute.</p>
+                    </div>
+                  </li>
+                </ol>
+              </details>
+              <div class="case-card__links">
+                <a class="archive-link" href="https://github.com/andikapramudityaa/Team-Task-Workflow" target="_blank" rel="noopener noreferrer">Lihat repository <span aria-hidden="true">↗</span></a>
+                <a class="archive-link" href="https://github.com/andikapramudityaa/Team-Task-Workflow/blob/main/docs/TECHNICAL.md" target="_blank" rel="noopener noreferrer">Catatan teknis <span aria-hidden="true">↗</span></a>
+                <a class="archive-link" href="https://design.penpot.app/?screen=workspace&amp;file-id=e7772416-37f3-8062-8009-24ce459558a9" target="_blank" rel="noopener noreferrer">File desain <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card case-card--redesign" data-case-id="ARC-05">
+            <figure class="case-card__media">
+              <img
+                src="assets/images/projects/siwida-beranda.webp"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                alt="Beranda Siwida dengan hero hijau tua bertuliskan Temukan sisi lain Leuwiliang dan kartu destinasi"
+              >
+            </figure>
+            <div class="case-card__body">
+              <p class="case-card__meta">
+                <span class="case-card__kind">Didesain ulang</span>
+                <span class="measured">2026</span>
+              </p>
+              <h3 class="case-card__title">Siwida — Sistem Informasi Wisata Desa</h3>
+              <p class="case-card__summary">Desain ulang portal wisata Desa Leuwiliang: situs publik bernuansa editorial untuk menjelajah destinasi dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.</p>
+              <p class="case-card__stack">Laravel 13 · Blade · Tailwind CSS v4 · Vite · MariaDB · Leaflet</p>
+              <details class="build-record">
+                <summary class="build-record__summary">
+                  <span class="build-record__label">Catatan proses</span>
+                  <span class="build-record__count">5 tahap</span>
+                </summary>
+                <ol class="build-record__list">
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">01</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Data demo untuk mendesain</h4>
+                      <p class="build-record__detail">Seeder menyiapkan 11 desa, 30 destinasi, 12 pengguna, 20 permintaan, dan ilustrasi SVG agar setiap layar dirancang dengan konten nyata.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">02</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Bahasa visual baru</h4>
+                      <p class="build-record__detail">Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, serta peta Leaflet.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">03</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Publik dan usulan warga</h4>
+                      <p class="build-record__detail">Hero beranda, filter destinasi per desa, halaman detail, dan formulir usulan wisata dirapikan untuk navigasi mobile-first.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">04</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Panel admin</h4>
+                      <p class="build-record__detail">Pengelolaan destinasi, peninjauan permintaan, dan manajemen akun didesain ulang dengan sidebar setinggi halaman dan tabel yang lebih jelas.</p>
+                    </div>
+                  </li>
+                  <li class="build-record__step">
+                    <span class="build-record__num" aria-hidden="true">05</span>
+                    <div class="build-record__copy">
+                      <h4 class="build-record__title">Mobile dan dokumentasi</h4>
+                      <p class="build-record__detail">Navigasi pil di bagian bawah untuk mobile, tangkapan layar README diperbarui, dan catatan teknis dipisah ke docs/TECHNICAL.md.</p>
+                    </div>
+                  </li>
+                </ol>
+              </details>
+              <div class="case-card__links">
+                <a class="archive-link" href="https://github.com/andikapramudityaa/siwida" target="_blank" rel="noopener noreferrer">Lihat repository <span aria-hidden="true">↗</span></a>
+                <a class="archive-link" href="https://github.com/andikapramudityaa/siwida/blob/main/docs/TECHNICAL.md" target="_blank" rel="noopener noreferrer">Catatan teknis <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
