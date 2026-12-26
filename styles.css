@@ -627,7 +627,7 @@ html:not(.js) .copy-btn__check {
 
 .archive-lead__media {
   margin: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1320 / 715;
   width: 100%;
   border-radius: var(--radius-card);
   border: var(--rule-hair) solid var(--color-rule);
@@ -716,9 +716,7 @@ html:not(.js) .copy-btn__check {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--space-xs) var(--gap-columns);
   align-items: baseline;
-  margin-top: var(--section-gap-s);
   padding-top: var(--space-md);
-  border-top: var(--rule-hair) solid var(--color-rule);
   margin-bottom: var(--space-lg);
 }
 
@@ -1139,7 +1137,6 @@ html:not(.js) .copy-btn__check {
   }
   .archive-lead__media {
     min-height: 0;
-    aspect-ratio: 16 / 10;
   }
   .scope-row {
     grid-template-columns: minmax(0, 1fr);
