@@ -3,21 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <title>Portofolio Andika Pramuditya</title>
   <meta name="description" content="Portofolio Andika Pramuditya, Software Engineer, IT Support, dan System Administrator. Cakupan teknis, arsip proyek, CV, dan kontak langsung.">
   <script>
     document.documentElement.classList.add('js');
     (() => {
-      let savedMode = null;
       let savedLang = null;
       try {
-        savedMode = localStorage.getItem('portfolio-mode');
         savedLang = localStorage.getItem('portfolio-lang');
       } catch (_) {}
-      const preferredMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      document.documentElement.dataset.mode = savedMode === 'light' || savedMode === 'dark' ? savedMode : preferredMode;
-
       const langs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
       let preferredLang = 'en';
       for (const locale of langs) {
@@ -61,15 +56,6 @@
         <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Ganti bahasa ke Inggris" title="Ganti bahasa ke Inggris">
           <span class="lang-toggle__code" data-i18n="langCode">ID</span>
         </button>
-        <button class="mode-toggle" type="button" id="mode-toggle" aria-label="Ganti ke light mode" aria-pressed="false">
-          <svg class="mode-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="mode-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </button>
       </nav>
     </div>
   </header>
@@ -77,25 +63,14 @@
   <main>
     <section id="about" class="hero" tabindex="-1">
       <div class="container hero__grid">
-        <figure class="hero__media" data-portrait data-alt="Foto Andika Pramuditya">
+        <figure class="hero__media">
           <img
-            class="hero__portrait hero__portrait--dark"
+            class="hero__portrait"
             src="assets/images/dark-pic.png"
             width="2336"
             height="1752"
             alt="Foto Andika Pramuditya"
             fetchpriority="high"
-            loading="lazy"
-            decoding="async"
-          >
-          <img
-            class="hero__portrait hero__portrait--light"
-            src="assets/images/white-pic.png"
-            width="1152"
-            height="864"
-            alt="Foto Andika Pramuditya"
-            fetchpriority="high"
-            loading="lazy"
             decoding="async"
           >
         </figure>

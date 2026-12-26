@@ -1,9 +1,6 @@
 (() => {
   let portfolioData = null;
 
-  const detectBrowserMode = () =>
-    window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-
   const detectBrowserLang = (fallback = 'en') => {
     const langs = Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages
@@ -22,46 +19,7 @@
     return portfolioData?.translations?.[activeLang]?.ui?.[key] ?? fallback;
   };
 
-  // 1. Theme toggle (defaults to browser prefers-color-scheme, persists only overrides)
-  const toggle = document.getElementById('mode-toggle');
-  const syncToggle = () => {
-    if (!toggle) return;
-    const isLight = document.documentElement.dataset.mode === 'light';
-    toggle.setAttribute('aria-pressed', String(isLight));
-    const label = isLight
-      ? getUiText('modeToDark', activeLang === 'id' ? 'Ganti ke dark mode' : 'Switch to dark theme')
-      : getUiText('modeToLight', activeLang === 'id' ? 'Ganti ke light mode' : 'Switch to light theme');
-    toggle.setAttribute('aria-label', label);
-    toggle.setAttribute('title', label);
-  };
-  if (toggle) {
-    syncToggle();
-    toggle.addEventListener('click', () => {
-      const next = document.documentElement.dataset.mode === 'light' ? 'dark' : 'light';
-      document.documentElement.dataset.mode = next;
-      try {
-        if (next === detectBrowserMode()) {
-          localStorage.removeItem('portfolio-mode');
-        } else {
-          localStorage.setItem('portfolio-mode', next);
-        }
-      } catch (_) {}
-      syncToggle();
-    });
-  }
-
-  if (window.matchMedia) {
-    const schemeQuery = window.matchMedia('(prefers-color-scheme: light)');
-    schemeQuery.addEventListener('change', (e) => {
-      let savedMode = null;
-      try { savedMode = localStorage.getItem('portfolio-mode'); } catch (_) {}
-      if (savedMode === 'light' || savedMode === 'dark') return;
-      document.documentElement.dataset.mode = e.matches ? 'light' : 'dark';
-      syncToggle();
-    });
-  }
-
-  // 2. Scrollspy + animated popping pill indicator for sticky pilled nav
+  // 1. Scrollspy + animated popping pill indicator for sticky pilled nav
   const navList = document.querySelector('.pill-nav__links');
   const navLinks = Array.from(document.querySelectorAll('.pill-nav__link'));
   const targetSections = navLinks
@@ -465,7 +423,7 @@
         copyBtn.setAttribute('aria-label', t.ui.copyLabel);
         copyBtn.setAttribute('title', t.ui.copyLabel);
       }
-      syncToggle();
+      syncMenuToggleLabel();
     }
 
     if (animateBadge && langCodeEl) {
@@ -492,17 +450,13 @@
       setText('[data-field="email-text"]', shared.email);
       if (copyBtn && shared.email) copyBtn.dataset.email = shared.email;
       if (shared.portrait) {
-        const darkPortrait = document.querySelector('.hero__portrait--dark');
-        const lightPortrait = document.querySelector('.hero__portrait--light');
-        if (darkPortrait && shared.portrait.dark && darkPortrait.getAttribute('src') !== shared.portrait.dark) {
-          darkPortrait.src = shared.portrait.dark;
+        const portrait = document.querySelector('.hero__portrait');
+        if (portrait) {
+          if (shared.portrait.src && portrait.getAttribute('src') !== shared.portrait.src) {
+            portrait.src = shared.portrait.src;
+          }
+          if (t.profile.portraitAlt) portrait.alt = t.profile.portraitAlt;
         }
-        if (lightPortrait && shared.portrait.light && lightPortrait.getAttribute('src') !== shared.portrait.light) {
-          lightPortrait.src = shared.portrait.light;
-        }
-        [darkPortrait, lightPortrait].forEach((img) => {
-          if (img && t.profile.portraitAlt) img.alt = t.profile.portraitAlt;
-        });
       }
     }
 

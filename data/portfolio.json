@@ -5,8 +5,7 @@
     "resumeUrl": "assets/document/CV.pdf",
     "email": "andikapramudityaa@gmail.com",
     "portrait": {
-      "dark": "assets/images/dark-pic.png",
-      "light": "assets/images/white-pic.png",
+      "src": "assets/images/dark-pic.png",
       "alt": "Foto Andika Pramuditya"
     },
     "socials": [
@@ -84,8 +83,6 @@
         "menuClose": "Tutup navigasi",
         "langLabel": "Ganti bahasa ke Inggris",
         "langCode": "ID",
-        "modeToLight": "Ganti ke light mode",
-        "modeToDark": "Ganti ke dark mode",
         "contactBtn": "Kontak",
         "repoLink": "Lihat repository",
         "copyLabel": "Salin alamat email",
@@ -265,8 +262,6 @@
         "menuClose": "Close navigation",
         "langLabel": "Switch language to Indonesian",
         "langCode": "EN",
-        "modeToLight": "Switch to light theme",
-        "modeToDark": "Switch to dark theme",
         "contactBtn": "Contact",
         "repoLink": "View repository",
         "copyLabel": "Copy email address",
