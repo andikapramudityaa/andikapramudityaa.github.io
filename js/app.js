@@ -473,46 +473,10 @@
     if (t.sections) {
       setText('[data-field="roles-heading"]', t.sections.rolesHeading);
       setText('[data-field="roles-lead"]', t.sections.rolesLead);
-      setText('[data-field="skills-heading"]', t.sections.skillsHeading);
-      setText('[data-field="skills-lead"]', t.sections.skillsLead);
       setText('[data-field="projects-heading"]', t.sections.projectsHeading);
       setText('[data-field="projects-lead"]', t.sections.projectsLead);
       setText('[data-field="case-heading"]', t.sections.caseHeading);
       setText('[data-field="case-lead"]', t.sections.caseLead);
-    }
-
-    if (Array.isArray(t.skills)) {
-      const skillGroups = document.querySelector('[data-field="skill-groups"]');
-      if (skillGroups) {
-        skillGroups.replaceChildren(
-          ...t.skills.map((group) => {
-            const row = document.createElement('div');
-            row.className = 'skill-row';
-            const dt = document.createElement('dt');
-            dt.className = 'skill-row__title';
-            dt.textContent = group.title || '';
-            const dd = document.createElement('dd');
-            dd.className = 'skill-row__content';
-            if (group.note) {
-              const note = document.createElement('p');
-              note.className = 'skill-row__note';
-              note.textContent = group.note;
-              dd.append(note);
-            }
-            const list = document.createElement('ul');
-            list.className = 'skill-tags';
-            (Array.isArray(group.items) ? group.items : []).forEach((item) => {
-              const li = document.createElement('li');
-              li.className = 'skill-tag';
-              li.textContent = item;
-              list.append(li);
-            });
-            dd.append(list);
-            row.append(dt, dd);
-            return row;
-          })
-        );
-      }
     }
 
     if (Array.isArray(t.disciplines)) {

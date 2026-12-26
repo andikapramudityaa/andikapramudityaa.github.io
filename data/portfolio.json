@@ -75,7 +75,6 @@
         "skip": "Langsung ke konten",
         "navAbout": "Tentang",
         "navRoles": "Peran",
-        "navSkills": "Keahlian",
         "navProjects": "Proyek",
         "navContact": "Kontak",
         "menu": "Menu",
@@ -113,9 +112,7 @@
       },
       "sections": {
         "rolesHeading": "Software Engineering, IT Support, dan IT Administration",
-        "rolesLead": "Pilih peran untuk melihat fokus tanggung jawab operasional secara langsung.",
-        "skillsHeading": "Keahlian teknis",
-        "skillsLead": "Keahlian yang dipakai di portofolio dan proyek — dari antarmuka dan backend hingga data serta operasional sistem.",
+        "rolesLead": "Pilih peran untuk melihat pekerjaan nyata dan tanggung jawab yang sudah saya jalani.",
         "projectsHeading": "Proyek dan sistem pilihan",
         "projectsLead": "Pilihan proyek full-stack, prediksi data, dan sistem operasional internal.",
         "caseHeading": "Rebuild dan redesign",
@@ -126,58 +123,31 @@
           "id": "software",
           "label": "Software Engineering",
           "items": [
-            { "title": "Web Application", "detail": "Membangun UI dan API yang rapi, mudah di-maintain, dengan struktur data jelas dan loading cepat.", "domain": "Frontend & API" },
-            { "title": "Automation Script", "detail": "CLI tools dan scheduled job untuk mengurangi pekerjaan operasional yang berulang.", "domain": "Python & Bash" },
-            { "title": "Testing & Release", "detail": "Build terversi, automated check, dan alur deployment yang konsisten.", "domain": "Git & CI" },
-            { "title": "Documentation", "detail": "Catatan arsitektur dan panduan teknis agar sistem mudah dilanjutkan tim berikutnya.", "domain": "Tech Docs" }
+            { "title": "Aplikasi web full-stack", "detail": "Membangun aplikasi dari skema database hingga UI: Ledgerly (invoice dan pembayaran), TeamWork (papan Kanban tim), Siwida (portal wisata desa), dan Mini-ERP (cashflow, payroll, activity log).", "domain": "Next.js · Laravel" },
+            { "title": "Logika domain & data", "detail": "Merancang aturan bisnis dan query data: pajak per baris invoice, status pembayaran, peran owner/member, dan moderasi usulan warga.", "domain": "SQLite · MariaDB" },
+            { "title": "Prediksi & evaluasi model", "detail": "Membangun layanan prediksi harga gula pasir dengan Django dan Random Forest, lengkap dengan retrain dataset dan evaluasi RMSE/MAPE per provinsi.", "domain": "Django · scikit-learn" },
+            { "title": "Pengujian, rilis & dokumentasi", "detail": "Menjaga kualitas lewat Vitest, Playwright, dan PHPUnit, menjalankan aplikasi dengan Podman, serta menulis catatan teknis untuk serah terima.", "domain": "Podman · CI/CD" }
           ]
         },
         {
           "id": "support",
           "label": "IT Support",
           "items": [
-            { "title": "Workstation Provisioning", "detail": "Standardisasi instalasi OS, konfigurasi security baseline, dan rollout software kerja.", "domain": "Endpoints" },
-            { "title": "Incident Triage", "detail": "Troubleshooting terstruktur hingga root-cause untuk kendala hardware, jaringan, dan akun.", "domain": "Tier 2 & 3" },
-            { "title": "Identity & Access", "detail": "Pengelolaan akun, hak akses least-privilege, serta penerapan MFA untuk keamanan login.", "domain": "SSO dan IAM" },
-            { "title": "Knowledge Base", "detail": "Panduan troubleshooting yang praktis untuk menekan tiket kendala berulang.", "domain": "Runbooks" }
+            { "title": "Troubleshooting aplikasi", "detail": "Menangani bug dan kendala teknis pengguna sebagai penanggung jawab teknis utama, dari triage hingga perbaikan di aplikasi maupun server.", "domain": "Tier 2–3" },
+            { "title": "Incident triage", "detail": "Menelusuri kendala hardware, jaringan, dan akun secara terstruktur hingga akar masalah.", "domain": "Root cause" },
+            { "title": "Identity & access", "detail": "Mengelola akun dan hak akses, menerapkan least privilege serta MFA untuk menjaga keamanan login.", "domain": "IAM · MFA" },
+            { "title": "Knowledge base", "detail": "Menulis panduan troubleshooting dan catatan teknis agar kendala berulang lebih cepat diselesaikan.", "domain": "Runbooks" }
           ]
         },
         {
           "id": "admin",
           "label": "IT Administration",
           "items": [
-            { "title": "Server Management", "detail": "Patch rutin, manajemen storage, dan monitoring uptime untuk server Linux maupun Windows.", "domain": "Linux & Windows" },
-            { "title": "Network Reliability", "detail": "Segmentasi VLAN, konfigurasi DNS, aturan firewall, dan pengelolaan akses VPN.", "domain": "TCP dan DNS" },
-            { "title": "Backup & Recovery", "detail": "Snapshot otomatis dan uji restore berkala untuk menjaga keamanan serta keutuhan data.", "domain": "Backups" },
-            { "title": "Asset Inventory", "detail": "Pencatatan hardware, lisensi, dan jadwal renewal dalam satu arsip yang terstruktur.", "domain": "Inventory" }
+            { "title": "Manajemen server", "detail": "Menjaga server Linux dan Windows tetap berjalan: patch rutin, manajemen storage, dan monitoring uptime.", "domain": "Linux · Windows" },
+            { "title": "Keamanan & jaringan", "detail": "Menerapkan protokol keamanan dasar dan menjaga konektivitas lewat segmentasi VLAN, DNS, aturan firewall, serta akses VPN.", "domain": "Firewall · DNS" },
+            { "title": "Backup & recovery", "detail": "Mengotomatiskan backup data pengguna dan source code, serta menguji restore berkala untuk menjaga keutuhan data.", "domain": "Backups" },
+            { "title": "Asset inventory", "detail": "Mencatat hardware, lisensi, dan jadwal renewal dalam satu arsip yang terstruktur.", "domain": "Inventory" }
           ]
-        }
-      ],
-      "skills": [
-        {
-          "title": "Frontend & Web UI",
-          "note": "Antarmuka responsif dengan mode terang/gelap, animasi yang terkendali, dan aksesibilitas keyboard.",
-          "items": ["HTML & CSS", "JavaScript", "TypeScript", "React 19", "Next.js 16", "Tailwind CSS v4", "Blade", "Vite", "Leaflet", "WCAG AA"]
-        },
-        {
-          "title": "Backend & Data",
-          "note": "Aplikasi full-stack dengan autentikasi, validasi, aturan domain, dan database relasional.",
-          "items": ["Django", "Laravel 13", "PHP", "Python", "Node.js", "SQLite", "MariaDB / MySQL", "Drizzle ORM", "Auth.js v5", "Zod", "REST APIs"]
-        },
-        {
-          "title": "Data & Machine Learning",
-          "note": "Prakiraan harga gula pasir dengan Random Forest, penyiapan data, dan evaluasi model per provinsi.",
-          "items": ["pandas", "NumPy", "scikit-learn", "statsmodels", "matplotlib", "Random Forest Regressor", "RMSE & MAPE", "Jupyter Notebook", "django-q"]
-        },
-        {
-          "title": "Quality, Release & Tooling",
-          "note": "Alur rilis yang konsisten dengan pengujian otomatis, container, dan dokumentasi serah terima.",
-          "items": ["Git", "CI/CD", "Playwright", "Vitest", "PHPUnit", "Podman / Docker", "Bash", "Technical documentation", "Penpot"]
-        },
-        {
-          "title": "Systems & IT Support",
-          "note": "Operasional endpoint, identitas, jaringan, dan pemulihan data agar tim tetap produktif.",
-          "items": ["Linux & Windows", "Workstation provisioning", "Incident triage", "IAM & MFA", "VLAN, DNS & VPN", "Firewall rules", "Backup & restore", "Uptime monitoring", "Asset inventory"]
         }
       ],
       "projects": [
@@ -254,7 +224,6 @@
         "skip": "Skip to content",
         "navAbout": "About",
         "navRoles": "Roles",
-        "navSkills": "Skills",
         "navProjects": "Projects",
         "navContact": "Contact",
         "menu": "Menu",
@@ -291,10 +260,8 @@
         "portraitAlt": "Portrait of Andika Pramuditya"
       },
       "sections": {
-        "rolesHeading": "Engineering, Support, and Administration",
-        "rolesLead": "Select a role to review hands-on operational responsibilities.",
-        "skillsHeading": "Technical skills",
-        "skillsLead": "Skills used across my portfolio and projects — from interface and backend work to data and systems operations.",
+        "rolesHeading": "Software Engineering, IT Support, and IT Administration",
+        "rolesLead": "Pick a role to see the actual work and responsibilities I have handled.",
         "projectsHeading": "Selected projects and systems",
         "projectsLead": "Selected full-stack, forecasting, and internal operations systems.",
         "caseHeading": "Rebuild and redesign",
@@ -305,58 +272,31 @@
           "id": "software",
           "label": "Software engineering",
           "items": [
-            { "title": "Web applications", "detail": "Maintainable interfaces and APIs built with clear data models and fast load times.", "domain": "Frontend and API" },
-            { "title": "Automation scripts", "detail": "Repeatable CLI tools and scheduled jobs that remove manual operational toil.", "domain": "Python and Bash" },
-            { "title": "Testing and release", "detail": "Versioned builds, automated checks, and predictable deployment pipelines.", "domain": "Git and CI" },
-            { "title": "Documentation", "detail": "Architecture notes and onboarding guides written for the next maintainer.", "domain": "Systems docs" }
+            { "title": "Full-stack web applications", "detail": "Built applications from database schema to UI: Ledgerly (invoicing and payments), TeamWork (team Kanban boards), Siwida (village tourism portal), and Mini-ERP (cashflow, payroll, activity log).", "domain": "Next.js · Laravel" },
+            { "title": "Domain logic & data", "detail": "Designed business rules and data queries: line-level invoice tax, payment states, owner/member roles, and resident suggestion moderation.", "domain": "SQLite · MariaDB" },
+            { "title": "Forecasting & model evaluation", "detail": "Built a Django and Random Forest service forecasting local and premium sugar prices by province, with dataset retraining and RMSE/MAPE evaluation.", "domain": "Django · scikit-learn" },
+            { "title": "Testing, release & documentation", "detail": "Maintained quality with Vitest, Playwright, and PHPUnit, ran apps with Podman, and wrote technical notes for handover.", "domain": "Podman · CI/CD" }
           ]
         },
         {
           "id": "support",
           "label": "IT support",
           "items": [
-            { "title": "Workstation provisioning", "detail": "Standardized OS imaging, device security baselines, and software rollouts.", "domain": "Endpoints" },
-            { "title": "Incident triage", "detail": "Structured root-cause analysis for hardware, network, and account tickets.", "domain": "Tier 2 and 3" },
-            { "title": "Identity and access", "detail": "Account lifecycle, least-privilege permissions, and multifactor sign-in setup.", "domain": "SSO and IAM" },
-            { "title": "Knowledge base", "detail": "Plain-language troubleshooting steps that reduce repeat support requests.", "domain": "Runbooks" }
+            { "title": "Application troubleshooting", "detail": "Handled bugs and user-reported technical issues as primary technical owner, from triage to fixes across application and server.", "domain": "Tier 2–3" },
+            { "title": "Incident triage", "detail": "Structured root-cause analysis for hardware, network, and account issues.", "domain": "Root cause" },
+            { "title": "Identity & access", "detail": "Managed accounts and access rights with least privilege and MFA to keep sign-in secure.", "domain": "IAM · MFA" },
+            { "title": "Knowledge base", "detail": "Wrote practical troubleshooting guides and technical notes so recurring issues get resolved faster.", "domain": "Runbooks" }
           ]
         },
         {
           "id": "admin",
           "label": "IT administration",
           "items": [
-            { "title": "Server management", "detail": "Patch cycles, storage hygiene, and uptime monitoring across Linux and Windows.", "domain": "Linux and Windows" },
-            { "title": "Network reliability", "detail": "VLAN segmentation, DNS configuration, firewall rules, and VPN access.", "domain": "TCP and DNS" },
-            { "title": "Backup and recovery", "detail": "Automated snapshots and periodic restore drills to verify data integrity.", "domain": "Backups" },
+            { "title": "Server management", "detail": "Kept Linux and Windows servers running with routine patching, storage management, and uptime monitoring.", "domain": "Linux · Windows" },
+            { "title": "Security & networking", "detail": "Applied baseline security and kept connectivity reliable with VLAN segmentation, DNS configuration, firewall rules, and VPN access.", "domain": "Firewall · DNS" },
+            { "title": "Backup & recovery", "detail": "Automated backups for user data and source code, with periodic restore drills to verify integrity.", "domain": "Backups" },
             { "title": "Asset inventory", "detail": "Tracked hardware, licenses, and renewal dates in one structured record.", "domain": "Inventory" }
           ]
-        }
-      ],
-      "skills": [
-        {
-          "title": "Frontend & Web UI",
-          "note": "Responsive interfaces with light/dark modes, restrained motion, and keyboard accessibility.",
-          "items": ["HTML & CSS", "JavaScript", "TypeScript", "React 19", "Next.js 16", "Tailwind CSS v4", "Blade", "Vite", "Leaflet", "WCAG AA"]
-        },
-        {
-          "title": "Backend & Data",
-          "note": "Full-stack applications with authentication, validation, domain rules, and relational databases.",
-          "items": ["Django", "Laravel 13", "PHP", "Python", "Node.js", "SQLite", "MariaDB / MySQL", "Drizzle ORM", "Auth.js v5", "Zod", "REST APIs"]
-        },
-        {
-          "title": "Data & Machine Learning",
-          "note": "Sugar-price forecasting with Random Forest, data preparation, and per-province model evaluation.",
-          "items": ["pandas", "NumPy", "scikit-learn", "statsmodels", "matplotlib", "Random Forest Regressor", "RMSE & MAPE", "Jupyter Notebook", "django-q"]
-        },
-        {
-          "title": "Quality, Release & Tooling",
-          "note": "Predictable releases with automated checks, containers, and handover documentation.",
-          "items": ["Git", "CI/CD", "Playwright", "Vitest", "PHPUnit", "Podman / Docker", "Bash", "Technical documentation", "Penpot"]
-        },
-        {
-          "title": "Systems & IT Support",
-          "note": "Endpoint, identity, network, and recovery operations that keep teams productive.",
-          "items": ["Linux & Windows", "Workstation provisioning", "Incident triage", "IAM & MFA", "VLAN, DNS & VPN", "Firewall rules", "Backup & restore", "Uptime monitoring", "Asset inventory"]
         }
       ],
       "projects": [

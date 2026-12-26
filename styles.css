@@ -349,7 +349,6 @@ html:not(.js) .copy-btn__check {
   padding-top: var(--space-xl);
 }
 
-.section-skills,
 .section-projects {
   padding-top: var(--section-gap-l);
 }
@@ -567,65 +566,6 @@ html:not(.js) .copy-btn__check {
   font-weight: 500;
   color: var(--color-muted);
   white-space: nowrap;
-}
-
-/* Skills (grouped capability index) */
-.skill-groups {
-  margin: 0;
-  border-top: var(--rule-hair) solid var(--color-rule);
-}
-
-.skill-row {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: var(--space-md) var(--gap-columns);
-  align-items: start;
-  padding-block: var(--space-lg);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.skill-row__title {
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: var(--text-title);
-  font-weight: 500;
-  letter-spacing: var(--tracking-display);
-  line-height: 1.2;
-}
-
-.skill-row__content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  min-width: 0;
-  margin: 0;
-}
-
-.skill-row__note {
-  max-width: 65ch;
-  color: var(--color-muted);
-}
-
-.skill-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.skill-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--space-2xs) var(--space-sm);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-full);
-  background: var(--color-paper-2);
-  color: var(--color-ink-2);
-  font-family: var(--font-outlier);
-  font-size: var(--text-xs);
-  line-height: 1.5;
 }
 
 /* Additional Work (featured project, compact row, rebuild cards) */
@@ -1161,10 +1101,6 @@ html:not(.js) .copy-btn__check {
   .scope-row__domain {
     justify-self: start;
   }
-  .skill-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-sm);
-  }
 }
 
 @media (max-width: 40rem) {
@@ -1285,8 +1221,7 @@ html:not(.js) .copy-btn__check {
   .js .pill-nav.is-open .pill-nav__links > li:nth-of-type(2) { transition-delay: 60ms; }
   .js .pill-nav.is-open .pill-nav__links > li:nth-of-type(3) { transition-delay: 80ms; }
   .js .pill-nav.is-open .pill-nav__links > li:nth-of-type(4) { transition-delay: 100ms; }
-  .js .pill-nav.is-open .pill-nav__links > li:nth-of-type(5) { transition-delay: 120ms; }
-  .js .pill-nav__links > li:last-child:nth-child(odd) {
+  .js .pill-nav__links > li:last-child:nth-of-type(odd) {
     grid-column: 1 / -1;
   }
   .js .pill-nav__link {
@@ -1317,7 +1252,7 @@ html:not(.js) .copy-btn__check {
     padding-top: var(--space-xs);
     border-top: var(--rule-hair) solid var(--color-rule);
   }
-  html:not(.js) .pill-nav__links > li:last-child:nth-child(odd) {
+  html:not(.js) .pill-nav__links > li:last-child:nth-of-type(odd) {
     grid-column: 1 / -1;
   }
   html:not(.js) .pill-nav__link {

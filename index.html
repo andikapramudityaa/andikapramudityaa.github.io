@@ -48,7 +48,6 @@
         <ul class="pill-nav__links" id="primary-nav">
           <li><a class="pill-nav__link target-current" href="#about" aria-current="true" data-i18n="navAbout">Tentang</a></li>
           <li><a class="pill-nav__link" href="#roles" data-i18n="navRoles">Peran</a></li>
-          <li><a class="pill-nav__link" href="#skills" data-i18n="navSkills">Keahlian</a></li>
           <li><a class="pill-nav__link" href="#projects" data-i18n="navProjects">Proyek</a></li>
           <li><a class="pill-nav__link" href="#contact" data-i18n="navContact">Kontak</a></li>
         </ul>
@@ -116,11 +115,11 @@
       <div class="container">
         <div class="section-head" data-reveal style="--i: 0">
           <h2 data-field="roles-heading">Software Engineering, IT Support, dan IT Administration</h2>
-          <p class="lead section-head__lead" data-field="roles-lead">Pilih peran untuk melihat fokus tanggung jawab operasional secara langsung.</p>
+          <p class="lead section-head__lead" data-field="roles-lead">Pilih peran untuk melihat pekerjaan nyata dan tanggung jawab yang sudah saya jalani.</p>
         </div>
 
         <div data-switch data-reveal style="--i: 1">
-          <div class="switcher-bar" role="tablist" aria-label="Bidang teknis">
+          <div class="switcher-bar" role="tablist" aria-label="Peran teknis">
             <button class="switcher-tab" type="button" role="tab" id="tab-software" aria-selected="true" aria-controls="panel-software">Software Engineering</button>
             <button class="switcher-tab" type="button" role="tab" id="tab-support" aria-selected="false" aria-controls="panel-support" tabindex="-1">IT Support</button>
             <button class="switcher-tab" type="button" role="tab" id="tab-admin" aria-selected="false" aria-controls="panel-admin" tabindex="-1">IT Administration</button>
@@ -129,24 +128,24 @@
           <section role="tabpanel" id="panel-software" aria-labelledby="tab-software">
             <dl class="scope-list">
               <div class="scope-row">
-                <dt>Web Application</dt>
-                <dd>Membangun UI dan API yang rapi, mudah di-maintain, dengan struktur data jelas dan loading cepat.</dd>
-                <dd class="scope-row__domain">Frontend &amp; API</dd>
+                <dt>Aplikasi web full-stack</dt>
+                <dd>Membangun aplikasi dari skema database hingga UI: Ledgerly (invoice dan pembayaran), TeamWork (papan Kanban tim), Siwida (portal wisata desa), dan Mini-ERP (cashflow, payroll, activity log).</dd>
+                <dd class="scope-row__domain">Next.js · Laravel</dd>
               </div>
               <div class="scope-row">
-                <dt>Automation Script</dt>
-                <dd>CLI tools dan scheduled job untuk mengurangi pekerjaan operasional yang berulang.</dd>
-                <dd class="scope-row__domain">Python &amp; Bash</dd>
+                <dt>Logika domain &amp; data</dt>
+                <dd>Merancang aturan bisnis dan query data: pajak per baris invoice, status pembayaran, peran owner/member, dan moderasi usulan warga.</dd>
+                <dd class="scope-row__domain">SQLite · MariaDB</dd>
               </div>
               <div class="scope-row">
-                <dt>Testing &amp; Release</dt>
-                <dd>Build terversi, automated check, dan alur deployment yang konsisten.</dd>
-                <dd class="scope-row__domain">Git &amp; CI</dd>
+                <dt>Prediksi &amp; evaluasi model</dt>
+                <dd>Membangun layanan prediksi harga gula pasir dengan Django dan Random Forest, lengkap dengan retrain dataset dan evaluasi RMSE/MAPE per provinsi.</dd>
+                <dd class="scope-row__domain">Django · scikit-learn</dd>
               </div>
               <div class="scope-row">
-                <dt>Documentation</dt>
-                <dd>Catatan arsitektur dan panduan teknis agar sistem mudah dilanjutkan tim berikutnya.</dd>
-                <dd class="scope-row__domain">Tech Docs</dd>
+                <dt>Pengujian, rilis &amp; dokumentasi</dt>
+                <dd>Menjaga kualitas lewat Vitest, Playwright, dan PHPUnit, menjalankan aplikasi dengan Podman, serta menulis catatan teknis untuk serah terima.</dd>
+                <dd class="scope-row__domain">Podman · CI/CD</dd>
               </div>
             </dl>
           </section>
@@ -154,23 +153,23 @@
           <section role="tabpanel" id="panel-support" aria-labelledby="tab-support" hidden>
             <dl class="scope-list">
               <div class="scope-row">
-                <dt>Workstation Provisioning</dt>
-                <dd>Standardisasi instalasi OS, konfigurasi security baseline, dan rollout software kerja.</dd>
-                <dd class="scope-row__domain">Endpoints</dd>
+                <dt>Troubleshooting aplikasi</dt>
+                <dd>Menangani bug dan kendala teknis pengguna sebagai penanggung jawab teknis utama, dari triage hingga perbaikan di aplikasi maupun server.</dd>
+                <dd class="scope-row__domain">Tier 2–3</dd>
               </div>
               <div class="scope-row">
-                <dt>Incident Triage</dt>
-                <dd>Troubleshooting terstruktur hingga root-cause untuk kendala hardware, jaringan, dan akun.</dd>
-                <dd class="scope-row__domain">Tier 2 &amp; 3</dd>
+                <dt>Incident triage</dt>
+                <dd>Menelusuri kendala hardware, jaringan, dan akun secara terstruktur hingga akar masalah.</dd>
+                <dd class="scope-row__domain">Root cause</dd>
               </div>
               <div class="scope-row">
-                <dt>Identity &amp; Access</dt>
-                <dd>Pengelolaan akun, hak akses least-privilege, serta penerapan MFA untuk keamanan login.</dd>
-                <dd class="scope-row__domain">SSO dan IAM</dd>
+                <dt>Identity &amp; access</dt>
+                <dd>Mengelola akun dan hak akses, menerapkan least privilege serta MFA untuk menjaga keamanan login.</dd>
+                <dd class="scope-row__domain">IAM · MFA</dd>
               </div>
               <div class="scope-row">
-                <dt>Knowledge Base</dt>
-                <dd>Panduan troubleshooting yang praktis untuk menekan tiket kendala berulang.</dd>
+                <dt>Knowledge base</dt>
+                <dd>Menulis panduan troubleshooting dan catatan teknis agar kendala berulang lebih cepat diselesaikan.</dd>
                 <dd class="scope-row__domain">Runbooks</dd>
               </div>
             </dl>
@@ -179,128 +178,28 @@
           <section role="tabpanel" id="panel-admin" aria-labelledby="tab-admin" hidden>
             <dl class="scope-list">
               <div class="scope-row">
-                <dt>Server Management</dt>
-                <dd>Patch rutin, manajemen storage, dan monitoring uptime untuk server Linux maupun Windows.</dd>
-                <dd class="scope-row__domain">Linux &amp; Windows</dd>
+                <dt>Manajemen server</dt>
+                <dd>Menjaga server Linux dan Windows tetap berjalan: patch rutin, manajemen storage, dan monitoring uptime.</dd>
+                <dd class="scope-row__domain">Linux · Windows</dd>
               </div>
               <div class="scope-row">
-                <dt>Network Reliability</dt>
-                <dd>Segmentasi VLAN, konfigurasi DNS, aturan firewall, dan pengelolaan akses VPN.</dd>
-                <dd class="scope-row__domain">TCP dan DNS</dd>
+                <dt>Keamanan &amp; jaringan</dt>
+                <dd>Menerapkan protokol keamanan dasar dan menjaga konektivitas lewat segmentasi VLAN, DNS, aturan firewall, serta akses VPN.</dd>
+                <dd class="scope-row__domain">Firewall · DNS</dd>
               </div>
               <div class="scope-row">
-                <dt>Backup &amp; Recovery</dt>
-                <dd>Snapshot otomatis dan uji restore berkala untuk menjaga keamanan serta keutuhan data.</dd>
+                <dt>Backup &amp; recovery</dt>
+                <dd>Mengotomatiskan backup data pengguna dan source code, serta menguji restore berkala untuk menjaga keutuhan data.</dd>
                 <dd class="scope-row__domain">Backups</dd>
               </div>
               <div class="scope-row">
-                <dt>Asset Inventory</dt>
-                <dd>Pencatatan hardware, lisensi, dan jadwal renewal dalam satu arsip yang terstruktur.</dd>
+                <dt>Asset inventory</dt>
+                <dd>Mencatat hardware, lisensi, dan jadwal renewal dalam satu arsip yang terstruktur.</dd>
                 <dd class="scope-row__domain">Inventory</dd>
               </div>
             </dl>
           </section>
         </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section-skills" tabindex="-1">
-      <div class="container">
-        <div class="section-head" data-reveal style="--i: 0">
-          <h2 data-field="skills-heading">Keahlian teknis</h2>
-          <p class="lead section-head__lead" data-field="skills-lead">Keahlian yang dipakai di portofolio dan proyek — dari antarmuka dan backend hingga data serta operasional sistem.</p>
-        </div>
-
-        <dl class="skill-groups" data-field="skill-groups" data-reveal style="--i: 1">
-          <div class="skill-row">
-            <dt class="skill-row__title">Frontend &amp; Web UI</dt>
-            <dd class="skill-row__content">
-              <p class="skill-row__note">Antarmuka responsif dengan mode terang/gelap, animasi yang terkendali, dan aksesibilitas keyboard.</p>
-              <ul class="skill-tags">
-                <li class="skill-tag">HTML &amp; CSS</li>
-                <li class="skill-tag">JavaScript</li>
-                <li class="skill-tag">TypeScript</li>
-                <li class="skill-tag">React 19</li>
-                <li class="skill-tag">Next.js 16</li>
-                <li class="skill-tag">Tailwind CSS v4</li>
-                <li class="skill-tag">Blade</li>
-                <li class="skill-tag">Vite</li>
-                <li class="skill-tag">Leaflet</li>
-                <li class="skill-tag">WCAG AA</li>
-              </ul>
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt class="skill-row__title">Backend &amp; Data</dt>
-            <dd class="skill-row__content">
-              <p class="skill-row__note">Aplikasi full-stack dengan autentikasi, validasi, aturan domain, dan database relasional.</p>
-              <ul class="skill-tags">
-                <li class="skill-tag">Django</li>
-                <li class="skill-tag">Laravel 13</li>
-                <li class="skill-tag">PHP</li>
-                <li class="skill-tag">Python</li>
-                <li class="skill-tag">Node.js</li>
-                <li class="skill-tag">SQLite</li>
-                <li class="skill-tag">MariaDB / MySQL</li>
-                <li class="skill-tag">Drizzle ORM</li>
-                <li class="skill-tag">Auth.js v5</li>
-                <li class="skill-tag">Zod</li>
-                <li class="skill-tag">REST APIs</li>
-              </ul>
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt class="skill-row__title">Data &amp; Machine Learning</dt>
-            <dd class="skill-row__content">
-              <p class="skill-row__note">Prakiraan harga gula pasir dengan Random Forest, penyiapan data, dan evaluasi model per provinsi.</p>
-              <ul class="skill-tags">
-                <li class="skill-tag">pandas</li>
-                <li class="skill-tag">NumPy</li>
-                <li class="skill-tag">scikit-learn</li>
-                <li class="skill-tag">statsmodels</li>
-                <li class="skill-tag">matplotlib</li>
-                <li class="skill-tag">Random Forest Regressor</li>
-                <li class="skill-tag">RMSE &amp; MAPE</li>
-                <li class="skill-tag">Jupyter Notebook</li>
-                <li class="skill-tag">django-q</li>
-              </ul>
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt class="skill-row__title">Quality, Release &amp; Tooling</dt>
-            <dd class="skill-row__content">
-              <p class="skill-row__note">Alur rilis yang konsisten dengan pengujian otomatis, container, dan dokumentasi serah terima.</p>
-              <ul class="skill-tags">
-                <li class="skill-tag">Git</li>
-                <li class="skill-tag">CI/CD</li>
-                <li class="skill-tag">Playwright</li>
-                <li class="skill-tag">Vitest</li>
-                <li class="skill-tag">PHPUnit</li>
-                <li class="skill-tag">Podman / Docker</li>
-                <li class="skill-tag">Bash</li>
-                <li class="skill-tag">Technical documentation</li>
-                <li class="skill-tag">Penpot</li>
-              </ul>
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt class="skill-row__title">Systems &amp; IT Support</dt>
-            <dd class="skill-row__content">
-              <p class="skill-row__note">Operasional endpoint, identitas, jaringan, dan pemulihan data agar tim tetap produktif.</p>
-              <ul class="skill-tags">
-                <li class="skill-tag">Linux &amp; Windows</li>
-                <li class="skill-tag">Workstation provisioning</li>
-                <li class="skill-tag">Incident triage</li>
-                <li class="skill-tag">IAM &amp; MFA</li>
-                <li class="skill-tag">VLAN, DNS &amp; VPN</li>
-                <li class="skill-tag">Firewall rules</li>
-                <li class="skill-tag">Backup &amp; restore</li>
-                <li class="skill-tag">Uptime monitoring</li>
-                <li class="skill-tag">Asset inventory</li>
-              </ul>
-            </dd>
-          </div>
-        </dl>
       </div>
     </section>
 
@@ -645,7 +544,6 @@
         <ul class="footer-nav">
           <li><a href="#about" data-i18n="navAbout">Tentang</a></li>
           <li><a href="#roles" data-i18n="navRoles">Peran</a></li>
-          <li><a href="#skills" data-i18n="navSkills">Keahlian</a></li>
           <li><a href="#projects" data-i18n="navProjects">Proyek</a></li>
           <li><a href="#contact" data-i18n="navContact">Kontak</a></li>
         </ul>
