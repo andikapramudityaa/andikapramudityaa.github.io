@@ -23,6 +23,7 @@
       "ARC-02": { "year": "2025" },
       "ARC-03": {
         "year": "2026",
+        "previousYear": "2024",
         "kind": "rebuild",
         "href": "https://github.com/andikapramudityaa/Service-Invoicing",
         "docs": "https://github.com/andikapramudityaa/Service-Invoicing/blob/main/TECHNICAL.md",
@@ -36,6 +37,7 @@
       },
       "ARC-04": {
         "year": "2026",
+        "previousYear": "2024",
         "kind": "rebuild",
         "href": "https://github.com/andikapramudityaa/Team-Task-Workflow",
         "docs": "https://github.com/andikapramudityaa/Team-Task-Workflow/blob/main/docs/TECHNICAL.md",
@@ -49,6 +51,7 @@
       },
       "ARC-05": {
         "year": "2026",
+        "previousYear": "2022",
         "kind": "redesign",
         "href": "https://github.com/andikapramudityaa/siwida",
         "docs": "https://github.com/andikapramudityaa/siwida/blob/main/docs/TECHNICAL.md",
@@ -93,6 +96,8 @@
         "phaseUnit": "tahap",
         "docsLink": "Catatan teknis",
         "designLink": "File desain",
+        "beforeYear": "sebelum",
+        "afterYear": "sesudah",
         "footerLine": "Portofolio Software Engineering, IT Support, dan System Administration."
       },
       "profile": {
@@ -242,6 +247,8 @@
         "phaseUnit": "phases",
         "docsLink": "Technical notes",
         "designLink": "Design file",
+        "beforeYear": "before",
+        "afterYear": "after",
         "footerLine": "Software engineering, IT support, and systems administration portfolio."
       },
       "profile": {

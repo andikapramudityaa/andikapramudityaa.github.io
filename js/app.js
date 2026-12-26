@@ -294,8 +294,25 @@
     return link;
   };
 
+  const buildYearRange = (asset, proj, ui) => {
+    const current = asset.year || proj.year || '';
+    const previous = asset.previousYear || proj.previousYear || '';
+    if (!previous || previous === current) return createEl('span', 'measured', current);
+
+    const range = createEl('span', 'year-range');
+    const beforeLabel = ui?.beforeYear || 'before';
+    const afterLabel = ui?.afterYear || 'after';
+    range.setAttribute('aria-label', `${previous} (${beforeLabel}) → ${current} (${afterLabel})`);
+    range.append(createEl('span', 'year-range__from', previous));
+    const arrow = createEl('span', 'year-range__arrow', '→');
+    arrow.setAttribute('aria-hidden', 'true');
+    range.append(arrow, createEl('span', 'year-range__to', current));
+    return range;
+  };
+
   const buildCaseCard = (proj, asset, t, isOpen) => {
     const card = createEl('article', `case-card case-card--${asset.kind || 'case'}`);
+    card.id = `case-${proj.id}`;
     card.dataset.caseId = proj.id;
 
     const figure = createEl('figure', 'case-card__media');
@@ -314,7 +331,7 @@
     const meta = createEl('p', 'case-card__meta');
     if (proj.kindLabel) meta.append(createEl('span', 'case-card__kind', proj.kindLabel));
     const year = asset.year || proj.year;
-    if (year) meta.append(createEl('span', 'measured', year));
+    if (year) meta.append(buildYearRange(asset, proj, t.ui));
     body.append(meta);
 
     body.append(createEl('h3', 'case-card__title', proj.title));
@@ -547,6 +564,22 @@
               li.append(link);
             }
             return li;
+          })
+        );
+      }
+
+      const indexEl = document.querySelector('[data-field="archive-index"]');
+      if (indexEl && cases.length) {
+        indexEl.replaceChildren(
+          ...cases.map((proj) => {
+            const asset = assets[proj.id] || {};
+            const item = createEl('li', 'archive-index__item');
+            const link = createEl('a', 'archive-index__link');
+            link.href = `#case-${proj.id}`;
+            link.append(createEl('span', 'archive-index__title', proj.title));
+            link.append(buildYearRange(asset, proj, t.ui));
+            item.append(link);
+            return item;
           })
         );
       }
