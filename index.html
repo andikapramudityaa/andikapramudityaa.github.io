@@ -129,13 +129,13 @@
             <dl class="scope-list">
               <div class="scope-row">
                 <dt>Aplikasi web full-stack</dt>
-                <dd>Membangun aplikasi dari skema database hingga UI: Ledgerly (invoice dan pembayaran), TeamWork (papan Kanban tim), Siwida (portal wisata desa), dan Mini-ERP (cashflow, payroll, activity log).</dd>
+                <dd>Membangun aplikasi dari skema database hingga UI: Ledgerly (invoice, pembayaran, dan cashflow), TeamWork (papan Kanban tim), serta Siwida (portal wisata desa).</dd>
                 <dd class="scope-row__domain">Next.js · Laravel</dd>
               </div>
               <div class="scope-row">
                 <dt>Logika domain &amp; data</dt>
-                <dd>Merancang aturan bisnis dan query data: pajak per baris invoice, status pembayaran, peran owner/member, dan moderasi usulan warga.</dd>
-                <dd class="scope-row__domain">SQLite · MariaDB</dd>
+                <dd>Merancang aturan bisnis dan query data: pajak per baris invoice, status pembayaran, pencatatan pengeluaran dan cashflow bulanan, peran owner/member, serta moderasi usulan warga.</dd>
+                <dd class="scope-row__domain">SQLite</dd>
               </div>
               <div class="scope-row">
                 <dt>Prediksi &amp; evaluasi model</dt>
@@ -238,25 +238,9 @@
               <a class="archive-link" href="https://github.com/andikapramudityaa/RFR-Sugar-Price" target="_blank" rel="noopener noreferrer" data-field="archive-lead-link">Lihat repository <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-
-          <ul class="archive-rows" data-field="archive-rows">
-            <li class="archive-row">
-              <h3 class="archive-row__title">Mini-ERP (Enterprise Resource Planning)</h3>
-              <div class="archive-row__meta">
-                <span>Full-stack</span>
-                <span class="measured">2025</span>
-              </div>
-              <p class="archive-row__summary">Sistem ERP internal untuk tracking cashflow dan pemasukan, manajemen payroll, serta activity log sistem.</p>
-            </li>
-          </ul>
         </div>
 
-        <div class="case-head" data-reveal style="--i: 2">
-          <h3 class="case-head__eyebrow" data-field="case-heading">Rebuild dan redesign</h3>
-          <p class="case-head__lead" data-field="case-lead">Tiga sistem yang dibangun ulang atau didesain ulang pada 2026 — lengkap dengan keputusan desain dan langkah pengerjaannya.</p>
-        </div>
-
-        <div class="case-grid" data-field="case-grid" data-reveal style="--i: 3">
+        <div class="case-grid" data-field="case-grid" data-reveal style="--i: 2">
           <article class="case-card case-card--rebuild" id="case-ARC-03" data-case-id="ARC-03">
             <figure class="case-card__media">
               <a class="project-shot" href="assets/images/projects/ledgerly-invoices.webp" aria-label="Perbesar gambar: Ledgerly — Service &amp; Invoicing" target="_blank" rel="noopener noreferrer">
@@ -285,8 +269,8 @@
                 </span>
               </p>
               <h3 class="case-card__title">Ledgerly — Service &amp; Invoicing</h3>
-              <p class="case-card__summary">Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, serta invoice final dalam PDF.</p>
-              <p class="case-card__stack">Next.js 16 · React 19 · SQLite · Drizzle ORM · React-PDF · Podman</p>
+              <p class="case-card__summary">Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, pencatatan pengeluaran dan cashflow bulanan, serta invoice final dalam PDF.</p>
+              <p class="case-card__stack">Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · SQLite · Drizzle ORM · React-PDF · Podman</p>
               <details class="build-record">
                 <summary class="build-record__summary">
                   <span class="build-record__label">Catatan proses</span>
@@ -304,21 +288,21 @@
                     <span class="build-record__num" aria-hidden="true">02</span>
                     <div class="build-record__copy">
                       <h4 class="build-record__title">Aturan domain lebih dulu</h4>
-                      <p class="build-record__detail">Pelanggan, layanan, invoice, pembayaran, dan pengaturan dimodelkan di SQLite dengan Drizzle, nilai tersimpan dalam sen, dan pajak per baris.</p>
+                      <p class="build-record__detail">Pelanggan, layanan, invoice, pembayaran, pengeluaran, dan pengaturan dimodelkan di SQLite dengan Drizzle, nilai tersimpan dalam sen, pajak per baris, serta kategori pengeluaran.</p>
                     </div>
                   </li>
                   <li class="build-record__step">
                     <span class="build-record__num" aria-hidden="true">03</span>
                     <div class="build-record__copy">
-                      <h4 class="build-record__title">Siklus hidup invoice</h4>
-                      <p class="build-record__detail">Draft, final bernomor dan terkunci, hingga void; status pembayaran dan overdue dihitung dari saldo, dan PDF dibuat dari snapshot final.</p>
+                      <h4 class="build-record__title">Siklus invoice &amp; cashflow</h4>
+                      <p class="build-record__detail">Draft, final bernomor dan terkunci, hingga void; status pembayaran dan overdue dihitung dari saldo, PDF dibuat dari snapshot final, dan cashflow bulanan = pembayaran masuk dikurangi pengeluaran per kategori.</p>
                     </div>
                   </li>
                   <li class="build-record__step">
                     <span class="build-record__num" aria-hidden="true">04</span>
                     <div class="build-record__copy">
                       <h4 class="build-record__title">Iterasi UI</h4>
-                      <p class="build-record__detail">Sidebar dapat diciutkan, tabel dapat diurutkan dan diatur lebarnya mulai 768px, plus alur arsip, pulihkan, dan dialog khusus.</p>
+                      <p class="build-record__detail">Sidebar dapat diciutkan, tabel invoice dan pengeluaran dapat dicari/disaring serta diurutkan mulai 768px, plus dialog tambah/edit/hapus pengeluaran, arsip, pulihkan, dan dialog khusus.</p>
                     </div>
                   </li>
                   <li class="build-record__step">
@@ -445,8 +429,8 @@
                 </span>
               </p>
               <h3 class="case-card__title">Siwida — Sistem Informasi Wisata Desa</h3>
-              <p class="case-card__summary">Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial untuk menjelajah destinasi di 11 desa dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.</p>
-              <p class="case-card__stack">Laravel 13 · Blade · Tailwind CSS v4 · Vite · MariaDB · Leaflet</p>
+              <p class="case-card__summary">Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial dengan mode terang dan gelap untuk menjelajah destinasi di 11 desa dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.</p>
+              <p class="case-card__stack">Laravel 13 · Blade · Tailwind CSS v4 · Vite · SQLite · Leaflet</p>
               <details class="build-record">
                 <summary class="build-record__summary">
                   <span class="build-record__label">Catatan proses</span>
@@ -463,8 +447,8 @@
                   <li class="build-record__step">
                     <span class="build-record__num" aria-hidden="true">02</span>
                     <div class="build-record__copy">
-                      <h4 class="build-record__title">Bahasa visual baru</h4>
-                      <p class="build-record__detail">Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, serta peta Leaflet.</p>
+                      <h4 class="build-record__title">Bahasa visual &amp; tema gelap</h4>
+                      <p class="build-record__detail">Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, peta Leaflet, serta mode gelap dengan tombol tema tersimpan.</p>
                     </div>
                   </li>
                   <li class="build-record__step">
@@ -484,8 +468,8 @@
                   <li class="build-record__step">
                     <span class="build-record__num" aria-hidden="true">05</span>
                     <div class="build-record__copy">
-                      <h4 class="build-record__title">Mobile dan dokumentasi</h4>
-                      <p class="build-record__detail">Navigasi pil di bagian bawah untuk mobile, tangkapan layar README diperbarui, dan catatan teknis dipisah ke docs/TECHNICAL.md.</p>
+                      <h4 class="build-record__title">Mobile, SQLite &amp; dokumentasi</h4>
+                      <p class="build-record__detail">Navigasi pil di bagian bawah untuk mobile, tangkapan layar README diperbarui, database dipindah ke SQLite tanpa server terpisah, dan catatan teknis di docs/TECHNICAL.md.</p>
                     </div>
                   </li>
                 </ol>

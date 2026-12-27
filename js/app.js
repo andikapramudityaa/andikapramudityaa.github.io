@@ -492,8 +492,6 @@
       setText('[data-field="roles-lead"]', t.sections.rolesLead);
       setText('[data-field="projects-heading"]', t.sections.projectsHeading);
       setText('[data-field="projects-lead"]', t.sections.projectsLead);
-      setText('[data-field="case-heading"]', t.sections.caseHeading);
-      setText('[data-field="case-lead"]', t.sections.caseLead);
     }
 
     if (Array.isArray(t.disciplines)) {

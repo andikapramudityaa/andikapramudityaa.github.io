@@ -742,34 +742,7 @@ html:not(.js) .copy-btn__check {
   max-width: 65ch;
 }
 
-/* Rebuild & redesign record (case cards with build-record disclosure) */
-.case-head {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-xs) var(--gap-columns);
-  align-items: baseline;
-  padding-top: var(--space-md);
-  margin-bottom: var(--space-lg);
-}
-
-.case-head__eyebrow {
-  margin: 0;
-  font-family: var(--font-outlier);
-  font-size: var(--text-xs);
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.case-head__lead {
-  margin: 0;
-  justify-self: end;
-  max-width: 58ch;
-  color: var(--color-muted);
-}
-
+/* Rebuild & redesign case cards with build-record disclosure */
 .year-range {
   display: inline-flex;
   align-items: center;
@@ -797,6 +770,7 @@ html:not(.js) .copy-btn__check {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap-columns);
   align-items: stretch;
+  margin-top: var(--space-2xl);
 }
 
 .case-card {
@@ -1212,13 +1186,11 @@ html:not(.js) .copy-btn__check {
   }
   .hero__grid,
   .section-head,
-  .case-head,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xl);
   }
-  .section-head__lead,
-  .case-head__lead {
+  .section-head__lead {
     justify-self: start;
   }
   .archive-grid {
@@ -1231,6 +1203,7 @@ html:not(.js) .copy-btn__check {
   .case-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-lg);
+    margin-top: var(--space-lg);
   }
   .case-card {
     width: 100%;
@@ -1302,10 +1275,6 @@ html:not(.js) .copy-btn__check {
   }
   .archive-row {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .case-head {
-    gap: var(--space-xs);
-    padding-top: var(--space-sm);
   }
   .archive-grid {
     gap: var(--space-lg);

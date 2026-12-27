@@ -20,14 +20,13 @@
           "src": "assets/images/rfr-sugar-price.png"
         }
       },
-      "ARC-02": { "year": "2025" },
       "ARC-03": {
         "year": "2026",
         "previousYear": "2024",
         "kind": "rebuild",
         "href": "https://github.com/andikapramudityaa/Service-Invoicing",
         "docs": "https://github.com/andikapramudityaa/Service-Invoicing/blob/main/TECHNICAL.md",
-        "stack": ["Next.js 16", "React 19", "SQLite", "Drizzle ORM", "React-PDF", "Podman"],
+        "stack": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "SQLite", "Drizzle ORM", "React-PDF", "Podman"],
         "image": {
           "src": "assets/images/projects/ledgerly-invoices.webp",
           "width": 1440,
@@ -53,7 +52,7 @@
         "kind": "redesign",
         "href": "https://github.com/andikapramudityaa/siwida",
         "docs": "https://github.com/andikapramudityaa/siwida/blob/main/docs/TECHNICAL.md",
-        "stack": ["Laravel 13", "Blade", "Tailwind CSS v4", "Vite", "MariaDB", "Leaflet"],
+        "stack": ["Laravel 13", "Blade", "Tailwind CSS v4", "Vite", "SQLite", "Leaflet"],
         "image": {
           "src": "assets/images/projects/siwida-beranda.webp",
           "width": 1440,
@@ -112,17 +111,15 @@
         "rolesHeading": "Software Engineering, IT Support, dan IT Administration",
         "rolesLead": "Pilih peran untuk melihat pekerjaan nyata dan tanggung jawab yang sudah saya jalani.",
         "projectsHeading": "Proyek dan sistem pilihan",
-        "projectsLead": "Pilihan proyek full-stack, prediksi data, dan sistem operasional internal.",
-        "caseHeading": "Rebuild dan redesign",
-        "caseLead": "Tiga sistem yang dibangun ulang atau didesain ulang pada 2026 — lengkap dengan keputusan desain dan langkah pengerjaannya."
+        "projectsLead": "Pilihan proyek full-stack, prediksi data, dan sistem operasional internal."
       },
       "disciplines": [
         {
           "id": "software",
           "label": "Software Engineering",
           "items": [
-            { "title": "Aplikasi web full-stack", "detail": "Membangun aplikasi dari skema database hingga UI: Ledgerly (invoice dan pembayaran), TeamWork (papan Kanban tim), Siwida (portal wisata desa), dan Mini-ERP (cashflow, payroll, activity log).", "domain": "Next.js · Laravel" },
-            { "title": "Logika domain & data", "detail": "Merancang aturan bisnis dan query data: pajak per baris invoice, status pembayaran, peran owner/member, dan moderasi usulan warga.", "domain": "SQLite · MariaDB" },
+            { "title": "Aplikasi web full-stack", "detail": "Membangun aplikasi dari skema database hingga UI: Ledgerly (invoice, pembayaran, dan cashflow), TeamWork (papan Kanban tim), serta Siwida (portal wisata desa).", "domain": "Next.js · Laravel" },
+            { "title": "Logika domain & data", "detail": "Merancang aturan bisnis dan query data: pajak per baris invoice, status pembayaran, pencatatan pengeluaran dan cashflow bulanan, peran owner/member, serta moderasi usulan warga.", "domain": "SQLite" },
             { "title": "Prediksi & evaluasi model", "detail": "Membangun layanan prediksi harga gula pasir dengan Django dan Random Forest, lengkap dengan retrain dataset dan evaluasi RMSE/MAPE per provinsi.", "domain": "Django · scikit-learn" },
             { "title": "Pengujian, rilis & dokumentasi", "detail": "Menjaga kualitas lewat Vitest, Playwright, dan PHPUnit, menjalankan aplikasi dengan Podman, serta menulis catatan teknis untuk serah terima.", "domain": "Podman · CI/CD" }
           ]
@@ -157,23 +154,17 @@
           "imageAlt": "Tampilan split diagonal beranda Sistem Prediksi Harga Gula Pasir dalam mode gelap dan terang dengan ringkasan metrik dan grafik per provinsi"
         },
         {
-          "id": "ARC-02",
-          "title": "Mini-ERP (Enterprise Resource Planning)",
-          "role": "Full-stack",
-          "summary": "Sistem ERP internal untuk tracking cashflow dan pemasukan, manajemen payroll, serta activity log sistem."
-        },
-        {
           "id": "ARC-03",
           "title": "Ledgerly — Service & Invoicing",
           "role": "Full-stack",
           "kindLabel": "Dibangun ulang",
-          "summary": "Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, serta invoice final dalam PDF.",
+          "summary": "Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, pencatatan pengeluaran dan cashflow bulanan, serta invoice final dalam PDF.",
           "imageAlt": "Tampilan split diagonal halaman Invoices Ledgerly dalam mode gelap dan terang dengan ringkasan tagihan serta tabel status invoice",
           "record": [
             { "title": "Fondasi desain di Penpot", "detail": "Token light/dark, komponen, dan layar desktop maupun mobile dirancang lebih dulu sebelum UI dibangun." },
-            { "title": "Aturan domain lebih dulu", "detail": "Pelanggan, layanan, invoice, pembayaran, dan pengaturan dimodelkan di SQLite dengan Drizzle, nilai tersimpan dalam sen, dan pajak per baris." },
-            { "title": "Siklus hidup invoice", "detail": "Draft, final bernomor dan terkunci, hingga void; status pembayaran dan overdue dihitung dari saldo, dan PDF dibuat dari snapshot final." },
-            { "title": "Iterasi UI", "detail": "Sidebar dapat diciutkan, tabel dapat diurutkan dan diatur lebarnya mulai 768px, plus alur arsip, pulihkan, dan dialog khusus." },
+            { "title": "Aturan domain lebih dulu", "detail": "Pelanggan, layanan, invoice, pembayaran, pengeluaran, dan pengaturan dimodelkan di SQLite dengan Drizzle, nilai tersimpan dalam sen, pajak per baris, serta kategori pengeluaran." },
+            { "title": "Siklus invoice & cashflow", "detail": "Draft, final bernomor dan terkunci, hingga void; status pembayaran dan overdue dihitung dari saldo, PDF dibuat dari snapshot final, dan cashflow bulanan = pembayaran masuk dikurangi pengeluaran per kategori." },
+            { "title": "Iterasi UI", "detail": "Sidebar dapat diciutkan, tabel invoice dan pengeluaran dapat dicari/disaring serta diurutkan mulai 768px, plus dialog tambah/edit/hapus pengeluaran, arsip, pulihkan, dan dialog khusus." },
             { "title": "Hardening dan runtime", "detail": "Unit test, uji invariant database, smoke test Playwright, serta image Podman dengan health check dan catatan backup." }
           ]
         },
@@ -197,14 +188,14 @@
           "title": "Siwida — Sistem Informasi Wisata Desa",
           "role": "Laravel",
           "kindLabel": "Didesain ulang",
-          "summary": "Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial untuk menjelajah destinasi di 11 desa dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.",
+          "summary": "Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial dengan mode terang dan gelap untuk menjelajah destinasi di 11 desa dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.",
           "imageAlt": "Tampilan split diagonal beranda Siwida dalam mode gelap dan terang dengan hero Temukan sisi lain Leuwiliang serta kartu destinasi",
           "record": [
             { "title": "Data demo untuk mendesain", "detail": "Seeder menyiapkan 11 desa, 30 destinasi, 12 pengguna, 20 permintaan, dan ilustrasi SVG agar setiap layar dirancang dengan konten nyata." },
-            { "title": "Bahasa visual baru", "detail": "Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, serta peta Leaflet." },
+            { "title": "Bahasa visual & tema gelap", "detail": "Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, peta Leaflet, serta mode gelap dengan tombol tema tersimpan." },
             { "title": "Publik dan usulan warga", "detail": "Hero beranda, filter destinasi per desa, halaman detail, dan formulir usulan wisata dirapikan untuk navigasi mobile-first." },
             { "title": "Panel admin", "detail": "Pengelolaan destinasi, peninjauan permintaan, dan manajemen akun didesain ulang dengan sidebar setinggi halaman dan tabel yang lebih jelas." },
-            { "title": "Mobile dan dokumentasi", "detail": "Navigasi pil di bagian bawah untuk mobile, tangkapan layar README diperbarui, dan catatan teknis dipisah ke docs/TECHNICAL.md." }
+            { "title": "Mobile, SQLite & dokumentasi", "detail": "Navigasi pil di bagian bawah untuk mobile, tangkapan layar README diperbarui, database dipindah ke SQLite tanpa server terpisah, dan catatan teknis di docs/TECHNICAL.md." }
           ]
         }
       ],
@@ -262,17 +253,15 @@
         "rolesHeading": "Software Engineering, IT Support, and IT Administration",
         "rolesLead": "Pick a role to see the actual work and responsibilities I have handled.",
         "projectsHeading": "Selected projects and systems",
-        "projectsLead": "Selected full-stack, forecasting, and internal operations systems.",
-        "caseHeading": "Rebuild and redesign",
-        "caseLead": "Three systems rebuilt or redesigned in 2026 — with the design decisions and delivery steps behind each one."
+        "projectsLead": "Selected full-stack, forecasting, and internal operations systems."
       },
       "disciplines": [
         {
           "id": "software",
           "label": "Software engineering",
           "items": [
-            { "title": "Full-stack web applications", "detail": "Built applications from database schema to UI: Ledgerly (invoicing and payments), TeamWork (team Kanban boards), Siwida (village tourism portal), and Mini-ERP (cashflow, payroll, activity log).", "domain": "Next.js · Laravel" },
-            { "title": "Domain logic & data", "detail": "Designed business rules and data queries: line-level invoice tax, payment states, owner/member roles, and resident suggestion moderation.", "domain": "SQLite · MariaDB" },
+            { "title": "Full-stack web applications", "detail": "Built applications from database schema to UI: Ledgerly (invoicing, payments, and cashflow), TeamWork (team Kanban boards), and Siwida (village tourism portal).", "domain": "Next.js · Laravel" },
+            { "title": "Domain logic & data", "detail": "Designed business rules and data queries: line-level invoice tax, payment states, expense tracking and monthly cashflow, owner/member roles, and resident suggestion moderation.", "domain": "SQLite" },
             { "title": "Forecasting & model evaluation", "detail": "Built a Django and Random Forest service forecasting local and premium sugar prices by province, with dataset retraining and RMSE/MAPE evaluation.", "domain": "Django · scikit-learn" },
             { "title": "Testing, release & documentation", "detail": "Maintained quality with Vitest, Playwright, and PHPUnit, ran apps with Podman, and wrote technical notes for handover.", "domain": "Podman · CI/CD" }
           ]
@@ -307,23 +296,17 @@
           "imageAlt": "Diagonal split view of the Sistem Prediksi Harga Gula Pasir homepage in dark and light themes with forecast metrics and province chart"
         },
         {
-          "id": "ARC-02",
-          "title": "Mini-ERP (Enterprise Resource Planning)",
-          "role": "Full-stack",
-          "summary": "Internal resource planning system covering cashflow and income tracking, payroll management, and structured activity logs."
-        },
-        {
           "id": "ARC-03",
           "title": "Ledgerly — Service & Invoicing",
           "role": "Full-stack",
           "kindLabel": "Rebuilt",
-          "summary": "Rebuilt from scratch as a calm invoicing workspace for service businesses: reusable customers and services, line-level tax, payments, and finalized PDF invoices.",
+          "summary": "Rebuilt from scratch as a calm invoicing workspace for service businesses: reusable customers and services, line-level tax, payments, monthly expense and cashflow tracking, and finalized PDF invoices.",
           "imageAlt": "Diagonal split view of the Ledgerly Invoices page in dark and light themes with summary cards and invoice status table",
           "record": [
             { "title": "Design foundation in Penpot", "detail": "Light/dark tokens, components, and desktop and mobile screens were designed before the UI was built." },
-            { "title": "Domain rules first", "detail": "Customers, services, invoices, payments, and settings were modelled in SQLite with Drizzle, integer cents, and line-level tax." },
-            { "title": "Invoice lifecycle", "detail": "Draft, numbered and locked finalized, and void states; payment status and overdue are derived from the balance, and PDFs render from a finalized snapshot." },
-            { "title": "UI iteration", "detail": "Collapsible sidebar, sortable and resizable tables from 768px, plus archive, restore, and custom dialog flows." },
+            { "title": "Domain rules first", "detail": "Customers, services, invoices, payments, expenses, and settings were modelled in SQLite with Drizzle, integer cents, line-level tax, and expense categories." },
+            { "title": "Invoice & cashflow lifecycle", "detail": "Draft, numbered and locked finalized, and void states; payment status and overdue are derived from the balance, PDFs render from a finalized snapshot, and monthly net cashflow is payments received minus expenses by category." },
+            { "title": "UI iteration", "detail": "Collapsible sidebar, searchable and filterable invoice and expense tables resizable and sortable from 768px, plus expense create/edit/delete dialogs, archive/restore, and custom dialog flows." },
             { "title": "Hardening and runtime", "detail": "Unit tests, database invariant tests, Playwright smoke tests, and a Podman image with health checks and backup notes." }
           ]
         },
@@ -347,14 +330,14 @@
           "title": "Siwida — Sistem Informasi Wisata Desa",
           "role": "Laravel",
           "kindLabel": "Redesigned",
-          "summary": "A redesign of the tourism information portal for every village in Kecamatan Leuwiliang, Bogor Regency: a warm, editorial public site for discovering destinations across 11 villages and submitting suggestions, plus an admin workspace for tourism data and accounts.",
+          "summary": "A redesign of the tourism information portal for every village in Kecamatan Leuwiliang, Bogor Regency: a warm, editorial public site with light and dark themes for discovering destinations across 11 villages and submitting suggestions, plus an admin workspace for tourism data and accounts.",
           "imageAlt": "Diagonal split view of the Siwida homepage in dark and light themes with the Temukan sisi lain Leuwiliang hero and destination cards",
           "record": [
             { "title": "Demo data to design against", "detail": "Seeders provide 11 villages, 30 destinations, 12 users, 20 requests, and SVG illustrations so every screen could be designed with real content." },
-            { "title": "A new visual language", "detail": "The interface was rebuilt with Tailwind CSS v4, Lucide icons, Fraunces and Plus Jakarta Sans, a cream-and-forest palette, and Leaflet maps." },
+            { "title": "Visual language & dark theme", "detail": "Rebuilt the interface with Tailwind CSS v4, Lucide icons, Fraunces and Plus Jakarta Sans, a cream-and-forest palette, Leaflet maps, and a dark mode with a persisted theme toggle." },
             { "title": "Public discovery and submissions", "detail": "The home hero, destination filters by village, detail pages, and resident suggestion form were reworked for mobile-first browsing." },
             { "title": "Admin workspace", "detail": "Destination management, request review, and account management were redesigned with a full-height sidebar and clearer tables." },
-            { "title": "Mobile and documentation", "detail": "Bottom pill navigation for mobile, refreshed README screenshots, and technical notes split into docs/TECHNICAL.md." }
+            { "title": "Mobile, SQLite & docs", "detail": "Bottom pill navigation for mobile, refreshed README screenshots, database migration to SQLite with no separate DB server, and technical notes in docs/TECHNICAL.md." }
           ]
         }
       ],
