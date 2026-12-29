@@ -2,7 +2,16 @@
   "fallbackLang": "en",
   "shared": {
     "name": "Andika Pramuditya",
-    "resumeUrl": "assets/document/CV.pdf",
+    "cvs": {
+      "software": "assets/document/CV-Andika-Pramuditya-Software-Engineer.pdf",
+      "support": "assets/document/CV-Andika-Pramuditya-IT-Support.pdf",
+      "admin": "assets/document/CV-Andika-Pramuditya-IT-Administrator.pdf"
+    },
+    "roleViews": {
+      "software-engineer": { "cv": "software", "role": "software", "projects": ["ARC-01", "ARC-03", "ARC-04", "ARC-05"] },
+      "it-support": { "cv": "support", "role": "support", "projects": ["ARC-03", "ARC-04"] },
+      "it-administrator": { "cv": "admin", "role": "admin", "projects": ["ARC-03", "ARC-04"] }
+    },
     "email": "andikapramudityaa@gmail.com",
     "portrait": {
       "src": "assets/images/dark-pic.png",
@@ -86,6 +95,11 @@
         "directEmailLabel": "Email",
         "resumeRowLabel": "Resume / CV",
         "resumeFormat": "Curriculum vitae (PDF)",
+        "cvSummary": "3 CV sesuai peran (PDF)",
+        "cvSoftware": "CV Software Engineer",
+        "cvSupport": "CV IT Support",
+        "cvAdmin": "CV IT Administrator",
+        "backToPortfolio": "Lihat portofolio lengkap",
         "profilesLabel": "Profil",
         "profilesValue": "GitHub & LinkedIn",
         "locationLabel": "Lokasi & ketersediaan",
@@ -199,6 +213,61 @@
           ]
         }
       ],
+      "roleViews": {
+        "software-engineer": {
+          "title": "Software Engineer",
+          "hero": "Software Engineer · Web Application Development",
+          "metaDescription": "Portofolio Andika Pramuditya, Software Engineer dengan pengalaman 3+ tahun membangun dan merilis aplikasi web dari backend hingga deployment.",
+          "rolesHeading": "Yang saya kerjakan sebagai Software Engineer",
+          "rolesLead": "Saya mengerjakan produk dari model data dan backend hingga antarmuka, pengujian, dan deployment.",
+          "projectsHeading": "Proyek dan sistem pilihan",
+          "projectsLead": "Pilihan proyek full-stack, prediksi data, dan sistem operasional internal.",
+          "contactHeadline": "Terbuka untuk peran Software Engineer.",
+          "contactLead": "Saya Software Engineer dengan pengalaman 3+ tahun membangun dan merilis aplikasi web, dari model data dan backend hingga antarmuka serta deployment. Saya suka memegang tanggung jawab produk dan mengubah kebutuhan bisnis menjadi perangkat lunak yang teruji dan mudah dirawat. Saat ini saya mencari tim software engineering tempat saya bisa berkontribusi dan bertumbuh."
+        },
+        "it-support": {
+          "title": "IT Support Specialist",
+          "hero": "IT Support Specialist · Dukungan Aplikasi & Pengguna",
+          "metaDescription": "Portofolio Andika Pramuditya, IT Support Specialist dengan pengalaman troubleshooting aplikasi, dukungan pengguna, pengujian, dan dokumentasi.",
+          "rolesHeading": "Yang saya kerjakan di IT Support",
+          "rolesLead": "Saya menangani kendala aplikasi dan pengguna, mendokumentasikan solusinya, dan menjaga pekerjaan tetap berjalan.",
+          "projectsHeading": "Proyek relevan",
+          "projectsLead": "Proyek yang menunjukkan cara saya menangani troubleshooting, pengujian, dokumentasi, dan backup.",
+          "contactHeadline": "Terbuka untuk peran IT Support.",
+          "contactLead": "Saya lulusan Ilmu Komputer dengan pengalaman 3+ tahun sebagai software engineer, sering menjadi titik eskalasi teknis utama untuk bug dan kendala pengguna. Saya suka menemukan akar masalah, mendokumentasikan solusinya, dan membantu orang kembali bekerja. Saat ini saya mencari peran IT Support tempat saya bisa menerapkan pengalaman itu setiap hari.",
+          "projectCopy": {
+            "ARC-03": {
+              "summary": "Membangun aplikasi invoice dengan autentikasi admin, unit test, smoke test Playwright, dokumentasi teknis, serta prosedur backup dan restore SQLite.",
+              "stack": ["Next.js", "TypeScript", "SQLite", "Playwright", "Podman"]
+            },
+            "ARC-04": {
+              "summary": "Membangun workspace tim dengan peran Owner/Member dan undangan sekali pakai; diuji dengan 18 unit test, Playwright E2E, audit aksesibilitas axe, dan dokumentasi teknis.",
+              "stack": ["Next.js", "Auth.js", "SQLite", "Playwright", "axe"]
+            }
+          }
+        },
+        "it-administrator": {
+          "title": "IT Administrator",
+          "hero": "IT Administrator · Server, Backup & Keamanan",
+          "metaDescription": "Portofolio Andika Pramuditya, IT Administrator dengan pengalaman deployment, keandalan server, keamanan dasar, backup, dan pemulihan data.",
+          "rolesHeading": "Yang saya kerjakan sebagai IT Administrator",
+          "rolesLead": "Saya menangani deployment, keandalan server, kontrol akses, backup, dan pemulihan data.",
+          "projectsHeading": "Proyek relevan",
+          "projectsLead": "Proyek yang menunjukkan cara saya menyiapkan deployment, health check, penyimpanan persisten, backup, dan kontrol akses.",
+          "contactHeadline": "Terbuka untuk peran IT Administrator.",
+          "contactLead": "Saya lulusan Ilmu Komputer dengan pengalaman 3+ tahun sebagai software engineer yang menangani deployment, keandalan server, keamanan dasar, dan backup otomatis. Saat ini saya mencari peran IT Administrator tempat saya bisa mengelola server, jaringan, kontrol akses, dan pemulihan data secara terstruktur.",
+          "projectCopy": {
+            "ARC-03": {
+              "summary": "Menyiapkan deployment Podman dengan health check, volume persisten, dan prosedur backup/restore SQLite; menerapkan autentikasi admin untuk melindungi data transaksi.",
+              "stack": ["Next.js", "SQLite", "Podman", "Playwright"]
+            },
+            "ARC-04": {
+              "summary": "Menerapkan autentikasi Auth.js, peran Owner/Member, undangan sekali pakai, skrip backup SQLite, serta health check pada Podman Compose.",
+              "stack": ["Next.js", "Auth.js", "SQLite", "Podman Compose"]
+            }
+          }
+        }
+      },
       "contact": {
         "headline": "Terbuka untuk peran software engineering, IT support, atau IT administration.",
         "lead": "Lulusan Ilmu Komputer Universitas Pakuan dengan IPK 3,82/4,00 dan pengalaman 3 tahun sebagai software engineer di PT Acasta Live Entertainment. Saya terbiasa mengerjakan aplikasi dari frontend, backend, database, hingga deployment dan keamanan server. Saat ini saya mencari peran software engineering, dan saya juga terbuka untuk posisi IT support atau IT administration."
@@ -228,6 +297,11 @@
         "directEmailLabel": "Direct email",
         "resumeRowLabel": "Resume",
         "resumeFormat": "Curriculum vitae (PDF)",
+        "cvSummary": "3 role-specific CVs (PDF)",
+        "cvSoftware": "Software Engineer CV",
+        "cvSupport": "IT Support CV",
+        "cvAdmin": "IT Administrator CV",
+        "backToPortfolio": "View full portfolio",
         "profilesLabel": "Profiles",
         "profilesValue": "GitHub and LinkedIn",
         "locationLabel": "Location and availability",
@@ -341,6 +415,61 @@
           ]
         }
       ],
+      "roleViews": {
+        "software-engineer": {
+          "title": "Software Engineer",
+          "hero": "Software Engineer · Web Application Development",
+          "metaDescription": "Portfolio of Andika Pramuditya, Software Engineer with 3+ years of experience building and shipping web applications end to end.",
+          "rolesHeading": "What I do as a Software Engineer",
+          "rolesLead": "I take products from data model and backend through interface, testing, and deployment.",
+          "projectsHeading": "Selected projects and systems",
+          "projectsLead": "Selected full-stack, forecasting, and internal operations systems.",
+          "contactHeadline": "Open to Software Engineer roles.",
+          "contactLead": "I'm a Software Engineer with 3+ years of experience building and shipping web applications, from data model and backend through interface and deployment. I like taking ownership of a product and turning business needs into tested, maintainable software. I'm looking for a software engineering team where I can contribute and grow."
+        },
+        "it-support": {
+          "title": "IT Support Specialist",
+          "hero": "IT Support Specialist · Application & User Support",
+          "metaDescription": "Portfolio of Andika Pramuditya, IT Support Specialist experienced in application troubleshooting, user support, testing, and documentation.",
+          "rolesHeading": "What I do in IT Support",
+          "rolesLead": "I troubleshoot application and user issues, document the fix, and keep people working.",
+          "projectsHeading": "Relevant projects",
+          "projectsLead": "Projects that show how I handle troubleshooting, testing, documentation, and backups.",
+          "contactHeadline": "Open to IT Support roles.",
+          "contactLead": "I'm a Computer Science graduate with 3+ years of experience as a software engineer, often acting as the main technical escalation point for bugs and user issues. I like finding the root cause, documenting the fix, and helping people get back to work. I'm looking for an IT Support role where I can apply that experience every day.",
+          "projectCopy": {
+            "ARC-03": {
+              "summary": "Built an invoicing app with admin authentication, unit tests, Playwright smoke tests, technical documentation, and SQLite backup and restore procedures.",
+              "stack": ["Next.js", "TypeScript", "SQLite", "Playwright", "Podman"]
+            },
+            "ARC-04": {
+              "summary": "Built a team workspace with Owner/Member roles and single-use invites, tested with 18 unit tests, Playwright E2E, axe accessibility audits, and technical docs.",
+              "stack": ["Next.js", "Auth.js", "SQLite", "Playwright", "axe"]
+            }
+          }
+        },
+        "it-administrator": {
+          "title": "IT Administrator",
+          "hero": "IT Administrator · Server, Backup & Security",
+          "metaDescription": "Portfolio of Andika Pramuditya, IT Administrator experienced in deployment, server reliability, security, backups, and data recovery.",
+          "rolesHeading": "What I do as an IT Administrator",
+          "rolesLead": "I handle deployments, server reliability, access control, backups, and data recovery.",
+          "projectsHeading": "Relevant projects",
+          "projectsLead": "Projects that show how I set up deployment, health checks, persistent storage, backups, and access control.",
+          "contactHeadline": "Open to IT Administrator roles.",
+          "contactLead": "I'm a Computer Science graduate with 3+ years of experience as a software engineer handling deployments, server reliability, baseline security, and automated backups. I'm now looking for an IT Administrator role where I can manage servers, networks, access control, and data recovery in a structured way.",
+          "projectCopy": {
+            "ARC-03": {
+              "summary": "Set up Podman deployment with health checks, a persistent volume, and SQLite backup and restore procedures, and added admin authentication to protect transaction data.",
+              "stack": ["Next.js", "SQLite", "Podman", "Playwright"]
+            },
+            "ARC-04": {
+              "summary": "Implemented Auth.js authentication, Owner/Member roles, single-use invites, a SQLite backup script, and health checks on Podman Compose.",
+              "stack": ["Next.js", "Auth.js", "SQLite", "Podman Compose"]
+            }
+          }
+        }
+      },
       "contact": {
         "headline": "Open to software engineering, IT support, or IT administration roles.",
         "lead": "I'm a Computer Science graduate from Pakuan University with a 3.82/4.00 GPA and 3 years of experience as a software engineer at PT Acasta Live Entertainment. I work across frontend, backend, databases, deployment, and server security. I'm mainly looking for software engineering roles, and I'm also open to IT support or IT administration positions."

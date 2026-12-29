@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-base="./">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -79,7 +79,7 @@
           <p class="lead hero__lead" data-field="intro">Software Engineer, IT Support, dan System Administrator untuk infrastruktur yang andal.</p>
 
           <div class="hero__actions">
-            <a class="btn btn--primary" href="assets/document/CV.pdf" target="_blank" rel="noopener noreferrer" data-field="resume-link">Lihat CV</a>
+            <a class="btn btn--primary" href="#contact-resume" data-field="resume-link">Lihat CV</a>
             <a class="btn" href="mailto:andikapramudityaa@gmail.com" data-field="email-link" data-field-text="email-label">Kirim email</a>
           </div>
 
@@ -511,13 +511,15 @@
             </div>
           </div>
 
-          <div class="contact-row">
+          <div class="contact-row" id="contact-resume">
             <div>
               <p class="contact-row__label" data-i18n="resumeRowLabel">Resume / CV</p>
-              <p class="contact-row__value" data-i18n="resumeFormat">Curriculum vitae (PDF)</p>
+              <p class="contact-row__value" data-field="cv-summary">3 CV sesuai peran (PDF)</p>
             </div>
             <div class="contact-row__actions">
-              <a class="btn" href="assets/document/CV.pdf" target="_blank" rel="noopener noreferrer" data-field="resume-link">Lihat CV</a>
+              <a class="btn" href="assets/document/CV-Andika-Pramuditya-Software-Engineer.pdf" target="_blank" rel="noopener noreferrer" data-cv="software" data-i18n="cvSoftware">CV Software Engineer</a>
+              <a class="btn" href="assets/document/CV-Andika-Pramuditya-IT-Support.pdf" target="_blank" rel="noopener noreferrer" data-cv="support" data-i18n="cvSupport">CV IT Support</a>
+              <a class="btn" href="assets/document/CV-Andika-Pramuditya-IT-Administrator.pdf" target="_blank" rel="noopener noreferrer" data-cv="admin" data-i18n="cvAdmin">CV IT Administrator</a>
             </div>
           </div>
 

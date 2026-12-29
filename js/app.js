@@ -14,6 +14,13 @@
   };
 
   let activeLang = document.documentElement.dataset.lang === 'id' ? 'id' : detectBrowserLang('en');
+  const roleKey = document.documentElement.dataset.roleView || null;
+  const pageBase = document.documentElement.dataset.base || './';
+  const assetUrl = (path) => {
+    if (!path) return '';
+    if (/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith('#') || path.startsWith('/')) return path;
+    return `${pageBase}${path.replace(/^\.\//, '')}`;
+  };
 
   const getUiText = (key, fallback) => {
     return portfolioData?.translations?.[activeLang]?.ui?.[key] ?? fallback;
@@ -332,12 +339,13 @@
 
     const figure = createEl('figure', 'case-card__media');
     if (asset.image?.src) {
+      const imgSrc = assetUrl(asset.image.src);
       const shot = createEl('a', 'project-shot');
-      shot.href = asset.image.src;
+      shot.href = imgSrc;
       shot.target = '_blank';
       shot.rel = 'noopener noreferrer';
       const img = document.createElement('img');
-      img.src = asset.image.src;
+      img.src = imgSrc;
       if (asset.image.width) img.width = asset.image.width;
       if (asset.image.height) img.height = asset.image.height;
       img.loading = 'lazy';
@@ -361,8 +369,9 @@
 
     body.append(createEl('p', 'case-card__summary', proj.summary));
 
-    if (Array.isArray(asset.stack) && asset.stack.length) {
-      body.append(createEl('p', 'case-card__stack', asset.stack.join(' · ')));
+    const stack = Array.isArray(proj.stack) ? proj.stack : asset.stack;
+    if (Array.isArray(stack) && stack.length) {
+      body.append(createEl('p', 'case-card__stack', stack.join(' · ')));
     }
 
     if (Array.isArray(proj.record) && proj.record.length) {
@@ -415,14 +424,26 @@
 
     const t = portfolioData.translations[lang];
     const shared = portfolioData.shared || {};
+    const roleMeta = roleKey ? shared.roleViews?.[roleKey] : null;
+    const roleContent = roleKey ? t.roleViews?.[roleKey] : null;
+    const activeRole = roleMeta && roleContent ? { meta: roleMeta, content: roleContent } : null;
     const setText = (selector, value) => {
       const el = document.querySelector(selector);
       if (el && value) el.textContent = value;
     };
 
-    if (t.meta?.title) document.title = t.meta.title;
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && t.meta?.description) metaDesc.setAttribute('content', t.meta.description);
+    if (activeRole) {
+      document.title = `${activeRole.content.title} | ${shared.name}`;
+      if (metaDesc && activeRole.content.metaDescription) metaDesc.setAttribute('content', activeRole.content.metaDescription);
+    } else {
+      if (t.meta?.title) document.title = t.meta.title;
+      if (metaDesc && t.meta?.description) metaDesc.setAttribute('content', t.meta.description);
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (activeRole && ogTitle) ogTitle.setAttribute('content', document.title);
+    if (activeRole && ogDesc) ogDesc.setAttribute('content', activeRole.content.metaDescription || '');
 
     if (t.ui) {
       document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -452,14 +473,25 @@
     }
 
     if (t.profile) {
-      setText('[data-field="headline"]', t.profile.headline || shared.name);
-      setText('[data-field="intro"]', t.profile.intro);
+      setText('[data-field="headline"]', shared.name || t.profile.headline);
+      setText('[data-field="intro"]', activeRole ? activeRole.content.hero : t.profile.intro);
       setText('[data-fill="location"]', t.profile.location);
       setText('[data-fill="availability"]', t.profile.availability);
+      const resumeHref = activeRole ? assetUrl(shared.cvs?.[activeRole.meta.cv]) : '#contact-resume';
       document.querySelectorAll('[data-field="resume-link"]').forEach((a) => {
-        if (shared.resumeUrl) a.href = shared.resumeUrl;
+        if (resumeHref) a.href = resumeHref;
         if (t.profile.resumeLabel) a.textContent = t.profile.resumeLabel;
       });
+      document.querySelectorAll('[data-cv]').forEach((a) => {
+        const href = shared.cvs?.[a.dataset.cv];
+        if (href) a.href = assetUrl(href);
+      });
+      const cvSummary = document.querySelector('[data-field="cv-summary"]');
+      if (cvSummary) {
+        cvSummary.textContent = activeRole
+          ? t.ui?.resumeFormat || 'Curriculum vitae (PDF)'
+          : t.ui?.cvSummary || '';
+      }
       document.querySelectorAll('[data-field="email-link"]').forEach((a) => {
         if (shared.email) a.href = `mailto:${shared.email}`;
       });
@@ -469,8 +501,9 @@
       if (shared.portrait) {
         const portrait = document.querySelector('.hero__portrait');
         if (portrait) {
-          if (shared.portrait.src && portrait.getAttribute('src') !== shared.portrait.src) {
-            portrait.src = shared.portrait.src;
+          const portraitSrc = assetUrl(shared.portrait.src);
+          if (portraitSrc && portrait.getAttribute('src') !== portraitSrc) {
+            portrait.src = portraitSrc;
           }
           if (t.profile.portraitAlt) portrait.alt = t.profile.portraitAlt;
         }
@@ -488,10 +521,10 @@
     }
 
     if (t.sections) {
-      setText('[data-field="roles-heading"]', t.sections.rolesHeading);
-      setText('[data-field="roles-lead"]', t.sections.rolesLead);
-      setText('[data-field="projects-heading"]', t.sections.projectsHeading);
-      setText('[data-field="projects-lead"]', t.sections.projectsLead);
+      setText('[data-field="roles-heading"]', activeRole ? activeRole.content.rolesHeading : t.sections.rolesHeading);
+      setText('[data-field="roles-lead"]', activeRole ? activeRole.content.rolesLead : t.sections.rolesLead);
+      setText('[data-field="projects-heading"]', activeRole ? activeRole.content.projectsHeading : t.sections.projectsHeading);
+      setText('[data-field="projects-lead"]', activeRole ? activeRole.content.projectsLead : t.sections.projectsLead);
     }
 
     if (Array.isArray(t.disciplines)) {
@@ -523,9 +556,20 @@
     if (Array.isArray(t.projects) && t.projects.length) {
       const assets = shared.projectAssets || {};
       const isCase = (proj) => Array.isArray(proj.record) && proj.record.length > 0;
-      const lead = t.projects.find((proj) => proj.id === 'ARC-01') || t.projects[0];
-      const cases = t.projects.filter(isCase);
-      const rows = t.projects.filter((proj) => proj !== lead && !isCase(proj));
+      let projectList = t.projects;
+      if (activeRole) {
+        projectList = activeRole.meta.projects
+          .map((id) => {
+            const base = t.projects.find((proj) => proj.id === id);
+            if (!base) return null;
+            const copy = activeRole.content.projectCopy?.[id];
+            return copy ? { ...base, ...copy } : base;
+          })
+          .filter(Boolean);
+      }
+      const lead = projectList.find((proj) => proj.id === 'ARC-01') || (roleKey ? null : projectList[0]);
+      const cases = projectList.filter(isCase);
+      const rows = projectList.filter((proj) => proj !== lead && !isCase(proj));
 
       if (lead) {
         const leadAsset = assets[lead.id] || {};
@@ -544,12 +588,16 @@
           }
         }
         const leadImg = document.querySelector('.archive-lead__media img');
-        if (leadImg && leadAsset.image?.src) {
-          if (leadImg.getAttribute('src') !== leadAsset.image.src) leadImg.src = leadAsset.image.src;
+        const leadImgSrc = leadAsset.image?.src ? assetUrl(leadAsset.image.src) : '';
+        if (leadImg && leadImgSrc) {
+          if (leadImg.getAttribute('src') !== leadImgSrc) leadImg.src = leadImgSrc;
           if (lead.imageAlt) leadImg.alt = lead.imageAlt;
           const leadShot = leadImg.closest('.project-shot');
-          if (leadShot) leadShot.href = leadAsset.image.src;
+          if (leadShot) leadShot.href = leadImgSrc;
         }
+      } else {
+        const archiveGrid = document.querySelector('.archive-grid');
+        if (archiveGrid) archiveGrid.hidden = true;
       }
 
       const rowsEl = document.querySelector('[data-field="archive-rows"]');
@@ -589,6 +637,7 @@
       }
 
       const caseGrid = document.querySelector('[data-field="case-grid"]');
+      if (caseGrid) caseGrid.classList.toggle('case-grid--two', cases.length === 2);
       if (caseGrid && cases.length) {
         const openIds = new Set(
           Array.from(caseGrid.querySelectorAll('details[open]')).map(
@@ -610,7 +659,10 @@
       });
     }
 
-    if (t.contact) {
+    if (activeRole) {
+      setText('[data-field="contact-headline"]', activeRole.content.contactHeadline);
+      setText('[data-field="contact-lead"]', activeRole.content.contactLead);
+    } else if (t.contact) {
       setText('[data-field="contact-headline"]', t.contact.headline);
       setText('[data-field="contact-lead"]', t.contact.lead);
     }
@@ -690,7 +742,7 @@
   }
 
   // 8. Hydrate from single bilingual JSON data file (data/portfolio.json)
-  fetch('./data/portfolio.json')
+  fetch(assetUrl('data/portfolio.json'))
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
       if (!data) return;
