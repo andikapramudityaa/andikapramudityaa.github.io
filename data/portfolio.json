@@ -164,7 +164,7 @@
           "id": "ARC-01",
           "title": "Sistem Prediksi Harga Gula Pasir",
           "role": "Django & ML",
-          "summary": "Aplikasi web Django dan Random Forest untuk memprediksi harga gula lokal dan premium per provinsi, lengkap dengan dashboard admin untuk retrain dataset serta evaluasi RMSE dan MAPE.",
+          "summary": "Aplikasi web Django dan Random Forest untuk memprediksi harga gula lokal dan premium di 33 provinsi dari data PIHPS, dengan forecast 180 hari, pita keyakinan berbasis RMSE, dashboard admin untuk retrain dataset via Django-Q, serta evaluasi RMSE/MAPE (MAPE 0,60–0,97% pada data uji).",
           "imageAlt": "Tampilan split diagonal beranda Sistem Prediksi Harga Gula Pasir dalam mode gelap dan terang dengan ringkasan metrik dan grafik per provinsi"
         },
         {
@@ -172,14 +172,14 @@
           "title": "Ledgerly — Service & Invoicing",
           "role": "Full-stack",
           "kindLabel": "Dibangun ulang",
-          "summary": "Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, pencatatan pengeluaran dan cashflow bulanan, serta invoice final dalam PDF.",
+          "summary": "Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, pengeluaran dan cashflow bulanan dengan grafik tren 12 bulan, serta invoice final PDF dengan pratinjau langsung.",
           "imageAlt": "Tampilan split diagonal halaman Invoices Ledgerly dalam mode gelap dan terang dengan ringkasan tagihan serta tabel status invoice",
           "record": [
             { "title": "Fondasi desain di Penpot", "detail": "Token light/dark, komponen, dan layar desktop maupun mobile dirancang lebih dulu sebelum UI dibangun." },
             { "title": "Aturan domain lebih dulu", "detail": "Pelanggan, layanan, invoice, pembayaran, pengeluaran, dan pengaturan dimodelkan di SQLite dengan Drizzle, nilai tersimpan dalam sen, pajak per baris, serta kategori pengeluaran." },
-            { "title": "Siklus invoice & cashflow", "detail": "Draft, final bernomor dan terkunci, hingga void; status pembayaran dan overdue dihitung dari saldo, PDF dibuat dari snapshot final, dan cashflow bulanan = pembayaran masuk dikurangi pengeluaran per kategori." },
+            { "title": "Siklus invoice & cashflow", "detail": "Draft, final bernomor dan terkunci, hingga void; status pembayaran dan overdue dihitung dari saldo, PDF dibuat dari snapshot final dan bisa dipratinjau langsung di aplikasi, sedangkan halaman cashflow menampilkan grafik tren 12 bulan selain ringkasan bulanan." },
             { "title": "Iterasi UI", "detail": "Sidebar dapat diciutkan, tabel invoice dan pengeluaran dapat dicari/disaring serta diurutkan mulai 768px, plus dialog tambah/edit/hapus pengeluaran, arsip, pulihkan, dan dialog khusus." },
-            { "title": "Hardening dan runtime", "detail": "Unit test, uji invariant database, smoke test Playwright, serta image Podman dengan health check dan catatan backup." }
+            { "title": "Hardening dan runtime", "detail": "23 unit test, uji invariant database, 16 smoke test Playwright, demo walkthrough GIF, serta image Podman dengan health check dan catatan backup." }
           ]
         },
         {
@@ -202,14 +202,14 @@
           "title": "Siwida — Sistem Informasi Wisata Desa",
           "role": "Laravel",
           "kindLabel": "Didesain ulang",
-          "summary": "Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial dengan mode terang dan gelap untuk menjelajah destinasi di 11 desa dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.",
-          "imageAlt": "Tampilan split diagonal beranda Siwida dalam mode gelap dan terang dengan hero Temukan sisi lain Leuwiliang serta kartu destinasi",
+          "summary": "Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial dengan mode terang dan gelap, foto asli destinasi, detail dalam modal, feed mobile satu destinasi per gestur, usulan warga yang bisa dilacak, plus panel admin untuk menyetujui usulan, mengelola data wisata, dan akun.",
+          "imageAlt": "Tampilan beranda Siwida dengan hero Temukan sisi lain Leuwiliang, foto destinasi Taman Bunga Karyasari, dan kartu destinasi",
           "record": [
-            { "title": "Data demo untuk mendesain", "detail": "Seeder menyiapkan 11 desa, 30 destinasi, 12 pengguna, 20 permintaan, dan ilustrasi SVG agar setiap layar dirancang dengan konten nyata." },
-            { "title": "Bahasa visual & tema gelap", "detail": "Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, peta Leaflet, serta mode gelap dengan tombol tema tersimpan." },
-            { "title": "Publik dan usulan warga", "detail": "Hero beranda, filter destinasi per desa, halaman detail, dan formulir usulan wisata dirapikan untuk navigasi mobile-first." },
-            { "title": "Panel admin", "detail": "Pengelolaan destinasi, peninjauan permintaan, dan manajemen akun didesain ulang dengan sidebar setinggi halaman dan tabel yang lebih jelas." },
-            { "title": "Mobile, SQLite & dokumentasi", "detail": "Navigasi pil di bagian bawah untuk mobile, tangkapan layar README diperbarui, database dipindah ke SQLite tanpa server terpisah, dan catatan teknis di docs/TECHNICAL.md." }
+            { "title": "Data demo & foto asli", "detail": "Seeder menyiapkan 11 desa, 30 destinasi, 20 permintaan, dan pengguna demo dengan foto WebP asli 1600×1000 plus thumbnail 800×500; akun dan data demo dinonaktifkan otomatis saat production." },
+            { "title": "Bahasa visual & tema gelap", "detail": "Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, peta Leaflet, mode gelap tersimpan, modal auth/detail/konfirmasi kustom, serta select dan scrollbar kustom." },
+            { "title": "Publik, usulan & modal detail", "detail": "Pencarian dan filter desa, detail destinasi dalam modal dengan URL yang bisa di-bookmark dan navigasi Back/Forward, peta Leaflet lazy, usulan warga dengan prefill, serta halaman Permintaan Saya untuk memantau dan membatalkan usulan; pagination diganti Muat Lebih Banyak." },
+            { "title": "Feed mobile & performa", "detail": "Di ponsel, daftar destinasi menjadi feed vertikal penuh dengan snap satu destinasi per gestur dan auto-load, thumbnail responsif 800×500, content-visibility, serta pengurangan blur dan animasi agar tetap ringan." },
+            { "title": "Alur persetujuan & hardening", "detail": "Admin dapat menyetujui atau menolak usulan (Menunggu/Disetujui/Ditolak) dengan catatan; persetujuan Tambah membuat destinasi baru dan Ubah memperbarui data. Upload 10MB divalidasi, diorientasikan, di-upscale ke WebP, plus rate limit login, security header, halaman 403/404/419 bermerek, 44 test (812 assertion), Pint, dan Playwright." }
           ]
         }
       ],
@@ -366,7 +366,7 @@
           "id": "ARC-01",
           "title": "Sistem Prediksi Harga Gula Pasir",
           "role": "Django and ML",
-          "summary": "Django and Random Forest web app forecasting local and premium sugar prices by province, with an admin dashboard for dataset retraining and RMSE/MAPE evaluation.",
+          "summary": "Django and Random Forest web app forecasting local and premium sugar prices across 33 provinces from PIHPS data, with 180-day forecasts, RMSE-based confidence bands, an admin dashboard for Django-Q background retraining, and RMSE/MAPE evaluation (0.60–0.97% test MAPE).",
           "imageAlt": "Diagonal split view of the Sistem Prediksi Harga Gula Pasir homepage in dark and light themes with forecast metrics and province chart"
         },
         {
@@ -374,14 +374,14 @@
           "title": "Ledgerly — Service & Invoicing",
           "role": "Full-stack",
           "kindLabel": "Rebuilt",
-          "summary": "Rebuilt from scratch as a calm invoicing workspace for service businesses: reusable customers and services, line-level tax, payments, monthly expense and cashflow tracking, and finalized PDF invoices.",
+          "summary": "Rebuilt from scratch as a calm invoicing workspace for service businesses: reusable customers and services, line-level tax, payments, monthly expense and cashflow tracking with a 12-month trend chart, and finalized PDF invoices with inline preview.",
           "imageAlt": "Diagonal split view of the Ledgerly Invoices page in dark and light themes with summary cards and invoice status table",
           "record": [
             { "title": "Design foundation in Penpot", "detail": "Light/dark tokens, components, and desktop and mobile screens were designed before the UI was built." },
             { "title": "Domain rules first", "detail": "Customers, services, invoices, payments, expenses, and settings were modelled in SQLite with Drizzle, integer cents, line-level tax, and expense categories." },
-            { "title": "Invoice & cashflow lifecycle", "detail": "Draft, numbered and locked finalized, and void states; payment status and overdue are derived from the balance, PDFs render from a finalized snapshot, and monthly net cashflow is payments received minus expenses by category." },
+            { "title": "Invoice & cashflow lifecycle", "detail": "Draft, numbered and locked finalized, and void states; payment status and overdue are derived from the balance, PDFs render from a finalized snapshot and can be previewed inline in the app, while the cashflow page adds a 12-month trend chart alongside the monthly summary." },
             { "title": "UI iteration", "detail": "Collapsible sidebar, searchable and filterable invoice and expense tables resizable and sortable from 768px, plus expense create/edit/delete dialogs, archive/restore, and custom dialog flows." },
-            { "title": "Hardening and runtime", "detail": "Unit tests, database invariant tests, Playwright smoke tests, and a Podman image with health checks and backup notes." }
+            { "title": "Hardening and runtime", "detail": "23 unit tests, database invariant tests, 16 Playwright smoke tests, a demo walkthrough GIF, and a Podman image with health checks and backup notes." }
           ]
         },
         {
@@ -404,14 +404,14 @@
           "title": "Siwida — Sistem Informasi Wisata Desa",
           "role": "Laravel",
           "kindLabel": "Redesigned",
-          "summary": "A redesign of the tourism information portal for every village in Kecamatan Leuwiliang, Bogor Regency: a warm, editorial public site with light and dark themes for discovering destinations across 11 villages and submitting suggestions, plus an admin workspace for tourism data and accounts.",
-          "imageAlt": "Diagonal split view of the Siwida homepage in dark and light themes with the Temukan sisi lain Leuwiliang hero and destination cards",
+          "summary": "A redesign of the tourism information portal for every village in Kecamatan Leuwiliang, Bogor Regency: a warm, editorial public site with light and dark themes, real destination photos, modal detail views, a one-destination-per-gesture mobile feed, trackable resident suggestions, plus an admin workspace for approving requests, tourism data, and accounts.",
+          "imageAlt": "View of the Siwida homepage with the Temukan sisi lain Leuwiliang hero, a photo of Taman Bunga Karyasari, and destination cards",
           "record": [
-            { "title": "Demo data to design against", "detail": "Seeders provide 11 villages, 30 destinations, 12 users, 20 requests, and SVG illustrations so every screen could be designed with real content." },
-            { "title": "Visual language & dark theme", "detail": "Rebuilt the interface with Tailwind CSS v4, Lucide icons, Fraunces and Plus Jakarta Sans, a cream-and-forest palette, Leaflet maps, and a dark mode with a persisted theme toggle." },
-            { "title": "Public discovery and submissions", "detail": "The home hero, destination filters by village, detail pages, and resident suggestion form were reworked for mobile-first browsing." },
-            { "title": "Admin workspace", "detail": "Destination management, request review, and account management were redesigned with a full-height sidebar and clearer tables." },
-            { "title": "Mobile, SQLite & docs", "detail": "Bottom pill navigation for mobile, refreshed README screenshots, database migration to SQLite with no separate DB server, and technical notes in docs/TECHNICAL.md." }
+            { "title": "Demo data & real photos", "detail": "Seeders provide 11 villages, 30 destinations, 20 requests, and demo users with real 1600×1000 WebP photos plus 800×500 thumbnails; demo accounts and data are disabled automatically in production." },
+            { "title": "Visual language & dark theme", "detail": "Rebuilt the interface with Tailwind CSS v4, Lucide icons, Fraunces and Plus Jakarta Sans, a cream-and-forest palette, Leaflet maps, persisted dark mode, custom auth/detail/confirm modals, and custom selects and scrollbars." },
+            { "title": "Public discovery, requests & detail modal", "detail": "Search and village filters, destination details in a modal with bookmarkable URLs and Back/Forward support, lazy Leaflet maps, prefilled resident suggestions, and a My Requests page to track and cancel pending submissions; pagination is replaced by Load More." },
+            { "title": "Mobile feed & performance", "detail": "On phones the destination list becomes a full-height vertical feed snapping one destination per gesture with auto-load, responsive 800×500 thumbnails, content-visibility, and reduced blur and animation for lighter scrolling." },
+            { "title": "Approval workflow & hardening", "detail": "Admins approve or reject requests (Menunggu/Disetujui/Ditolak) with notes; approving Tambah creates a destination and Ubah updates it. 10MB uploads are validated, oriented, upscaled, and converted to WebP, plus login rate limiting, security headers, branded 403/404/419 pages, 44 tests (812 assertions), Pint, and Playwright." }
           ]
         }
       ],

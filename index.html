@@ -234,7 +234,7 @@
                 <span class="measured" data-field="archive-lead-year">2026</span>
               </div>
               <h3 class="archive-lead__title" data-field="archive-lead-title">Sistem Prediksi Harga Gula Pasir</h3>
-              <p class="archive-lead__summary" data-field="archive-lead-summary">Aplikasi web Django dan Random Forest untuk memprediksi harga gula lokal dan premium per provinsi, lengkap dengan dashboard admin untuk retrain dataset serta evaluasi RMSE dan MAPE.</p>
+              <p class="archive-lead__summary" data-field="archive-lead-summary">Aplikasi web Django dan Random Forest untuk memprediksi harga gula lokal dan premium di 33 provinsi dari data PIHPS, dengan forecast 180 hari, pita keyakinan berbasis RMSE, dashboard admin untuk retrain dataset via Django-Q, serta evaluasi RMSE/MAPE (MAPE 0,60–0,97% pada data uji).</p>
               <a class="archive-link" href="https://github.com/andikapramudityaa/RFR-Sugar-Price" target="_blank" rel="noopener noreferrer" data-field="archive-lead-link">Lihat repository <span aria-hidden="true">↗</span></a>
             </div>
           </article>
@@ -269,7 +269,7 @@
                 </span>
               </p>
               <h3 class="case-card__title">Ledgerly — Service &amp; Invoicing</h3>
-              <p class="case-card__summary">Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, pencatatan pengeluaran dan cashflow bulanan, serta invoice final dalam PDF.</p>
+              <p class="case-card__summary">Dibangun ulang dari nol sebagai ruang kerja invoice yang tenang untuk bisnis jasa: pelanggan dan layanan reusable, pajak per baris, pembayaran, pengeluaran dan cashflow bulanan dengan grafik tren 12 bulan, serta invoice final PDF dengan pratinjau langsung.</p>
               <p class="case-card__stack">Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · SQLite · Drizzle ORM · React-PDF · Podman</p>
               <details class="build-record">
                 <summary class="build-record__summary">
@@ -295,7 +295,7 @@
                     <span class="build-record__num" aria-hidden="true">03</span>
                     <div class="build-record__copy">
                       <h4 class="build-record__title">Siklus invoice &amp; cashflow</h4>
-                      <p class="build-record__detail">Draft, final bernomor dan terkunci, hingga void; status pembayaran dan overdue dihitung dari saldo, PDF dibuat dari snapshot final, dan cashflow bulanan = pembayaran masuk dikurangi pengeluaran per kategori.</p>
+                      <p class="build-record__detail">Draft, final bernomor dan terkunci, hingga void; status pembayaran dan overdue dihitung dari saldo, PDF dibuat dari snapshot final dan bisa dipratinjau langsung di aplikasi, sedangkan halaman cashflow menampilkan grafik tren 12 bulan selain ringkasan bulanan.</p>
                     </div>
                   </li>
                   <li class="build-record__step">
@@ -309,7 +309,7 @@
                     <span class="build-record__num" aria-hidden="true">05</span>
                     <div class="build-record__copy">
                       <h4 class="build-record__title">Hardening dan runtime</h4>
-                      <p class="build-record__detail">Unit test, uji invariant database, smoke test Playwright, serta image Podman dengan health check dan catatan backup.</p>
+                      <p class="build-record__detail">23 unit test, uji invariant database, 16 smoke test Playwright, demo walkthrough GIF, serta image Podman dengan health check dan catatan backup.</p>
                     </div>
                   </li>
                 </ol>
@@ -410,7 +410,7 @@
                   height="960"
                   loading="lazy"
                   decoding="async"
-                  alt="Tampilan split diagonal beranda Siwida dalam mode gelap dan terang dengan hero Temukan sisi lain Leuwiliang serta kartu destinasi"
+                  alt="Tampilan beranda Siwida dengan hero Temukan sisi lain Leuwiliang, foto destinasi Taman Bunga Karyasari, dan kartu destinasi"
                 >
                 <span class="project-shot__hint" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -429,7 +429,7 @@
                 </span>
               </p>
               <h3 class="case-card__title">Siwida — Sistem Informasi Wisata Desa</h3>
-              <p class="case-card__summary">Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial dengan mode terang dan gelap untuk menjelajah destinasi di 11 desa dan usulan warga, plus panel admin untuk mengelola data wisata serta akun.</p>
+              <p class="case-card__summary">Desain ulang portal informasi wisata untuk seluruh desa di Kecamatan Leuwiliang, Kabupaten Bogor: situs publik bernuansa editorial dengan mode terang dan gelap, foto asli destinasi, detail dalam modal, feed mobile satu destinasi per gestur, usulan warga yang bisa dilacak, plus panel admin untuk menyetujui usulan, mengelola data wisata, dan akun.</p>
               <p class="case-card__stack">Laravel 13 · Blade · Tailwind CSS v4 · Vite · SQLite · Leaflet</p>
               <details class="build-record">
                 <summary class="build-record__summary">
@@ -440,36 +440,36 @@
                   <li class="build-record__step">
                     <span class="build-record__num" aria-hidden="true">01</span>
                     <div class="build-record__copy">
-                      <h4 class="build-record__title">Data demo untuk mendesain</h4>
-                      <p class="build-record__detail">Seeder menyiapkan 11 desa, 30 destinasi, 12 pengguna, 20 permintaan, dan ilustrasi SVG agar setiap layar dirancang dengan konten nyata.</p>
+                      <h4 class="build-record__title">Data demo &amp; foto asli</h4>
+                      <p class="build-record__detail">Seeder menyiapkan 11 desa, 30 destinasi, 20 permintaan, dan pengguna demo dengan foto WebP asli 1600×1000 plus thumbnail 800×500; akun dan data demo dinonaktifkan otomatis saat production.</p>
                     </div>
                   </li>
                   <li class="build-record__step">
                     <span class="build-record__num" aria-hidden="true">02</span>
                     <div class="build-record__copy">
                       <h4 class="build-record__title">Bahasa visual &amp; tema gelap</h4>
-                      <p class="build-record__detail">Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, peta Leaflet, serta mode gelap dengan tombol tema tersimpan.</p>
+                      <p class="build-record__detail">Antarmuka dirombak dengan Tailwind CSS v4, ikon Lucide, Fraunces dan Plus Jakarta Sans, palet krem-hijau hutan, peta Leaflet, mode gelap tersimpan, modal auth/detail/konfirmasi kustom, serta select dan scrollbar kustom.</p>
                     </div>
                   </li>
                   <li class="build-record__step">
                     <span class="build-record__num" aria-hidden="true">03</span>
                     <div class="build-record__copy">
-                      <h4 class="build-record__title">Publik dan usulan warga</h4>
-                      <p class="build-record__detail">Hero beranda, filter destinasi per desa, halaman detail, dan formulir usulan wisata dirapikan untuk navigasi mobile-first.</p>
+                      <h4 class="build-record__title">Publik, usulan &amp; modal detail</h4>
+                      <p class="build-record__detail">Pencarian dan filter desa, detail destinasi dalam modal dengan URL yang bisa di-bookmark dan navigasi Back/Forward, peta Leaflet lazy, usulan warga dengan prefill, serta halaman Permintaan Saya untuk memantau dan membatalkan usulan; pagination diganti Muat Lebih Banyak.</p>
                     </div>
                   </li>
                   <li class="build-record__step">
                     <span class="build-record__num" aria-hidden="true">04</span>
                     <div class="build-record__copy">
-                      <h4 class="build-record__title">Panel admin</h4>
-                      <p class="build-record__detail">Pengelolaan destinasi, peninjauan permintaan, dan manajemen akun didesain ulang dengan sidebar setinggi halaman dan tabel yang lebih jelas.</p>
+                      <h4 class="build-record__title">Feed mobile &amp; performa</h4>
+                      <p class="build-record__detail">Di ponsel, daftar destinasi menjadi feed vertikal penuh dengan snap satu destinasi per gestur dan auto-load, thumbnail responsif 800×500, content-visibility, serta pengurangan blur dan animasi agar tetap ringan.</p>
                     </div>
                   </li>
                   <li class="build-record__step">
                     <span class="build-record__num" aria-hidden="true">05</span>
                     <div class="build-record__copy">
-                      <h4 class="build-record__title">Mobile, SQLite &amp; dokumentasi</h4>
-                      <p class="build-record__detail">Navigasi pil di bagian bawah untuk mobile, tangkapan layar README diperbarui, database dipindah ke SQLite tanpa server terpisah, dan catatan teknis di docs/TECHNICAL.md.</p>
+                      <h4 class="build-record__title">Alur persetujuan &amp; hardening</h4>
+                      <p class="build-record__detail">Admin dapat menyetujui atau menolak usulan (Menunggu/Disetujui/Ditolak) dengan catatan; persetujuan Tambah membuat destinasi baru dan Ubah memperbarui data. Upload 10MB divalidasi, diorientasikan, di-upscale ke WebP, plus rate limit login, security header, halaman 403/404/419 bermerek, 44 test (812 assertion), Pint, dan Playwright.</p>
                     </div>
                   </li>
                 </ol>
